@@ -1317,6 +1317,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "cmdlets/Add-PnPTeamsChannelApp.md",
+      "output": {
+        ".html": {
+          "relative_path": "cmdlets/Add-PnPTeamsChannelApp.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "cmdlets/Add-PnPTeamsChannelUser.md",
       "output": {
         ".html": {
@@ -4377,6 +4387,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "cmdlets/Get-PnPTeamsChannelApp.md",
+      "output": {
+        ".html": {
+          "relative_path": "cmdlets/Get-PnPTeamsChannelApp.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "cmdlets/Get-PnPTeamsChannelFilesFolder.md",
       "output": {
         ".html": {
@@ -6227,6 +6247,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "cmdlets/Remove-PnPBrandCenterFont.md",
+      "output": {
+        ".html": {
+          "relative_path": "cmdlets/Remove-PnPBrandCenterFont.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "cmdlets/Remove-PnPClientSidePage.md",
       "output": {
         ".html": {
@@ -7111,6 +7141,16 @@
       "output": {
         ".html": {
           "relative_path": "cmdlets/Remove-PnPTeamsChannel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "cmdlets/Remove-PnPTeamsChannelApp.md",
+      "output": {
+        ".html": {
+          "relative_path": "cmdlets/Remove-PnPTeamsChannelApp.html"
         }
       },
       "version": ""
@@ -8497,6 +8537,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "cmdlets/Set-PnPOfficeFontCatalog.md",
+      "output": {
+        ".html": {
+          "relative_path": "cmdlets/Set-PnPOfficeFontCatalog.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "cmdlets/Set-PnPOrgAssetsLibrary.md",
       "output": {
         ".html": {
@@ -9361,6 +9411,16 @@
       "output": {
         ".html": {
           "relative_path": "cmdlets/Sync-PnPAppToTeams.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "cmdlets/Sync-PnPBrandCenterOfficeFont.md",
+      "output": {
+        ".html": {
+          "relative_path": "cmdlets/Sync-PnPBrandCenterOfficeFont.html"
         }
       },
       "version": ""

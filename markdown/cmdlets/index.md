@@ -6,7 +6,7 @@ description: Full cmdlet reference for PnP PowerShell.
 
 # PnP PowerShell cmdlets
 
-PnP PowerShell exists out of 869 cmdlets which can help you in setting up, configuring, maintaining and using various Microsoft 365 products from one single connection. Each of the cmdlets is documented to aid in learning how to use it. Find the available cmdlets below. 
+PnP PowerShell exists out of 875 cmdlets which can help you in setting up, configuring, maintaining and using various Microsoft 365 products from one single connection. Each of the cmdlets is documented to aid in learning how to use it. Find the available cmdlets below. 
  
 <sup>1</sup>: Only available in the latest nightly build. All the others can also be used using the latest stable release.  
 <sup>2</sup>: Cmdlet is an alias of another cmdlet, used to provide backwards compatibility.
@@ -99,6 +99,7 @@ PnP PowerShell exists out of 869 cmdlets which can help you in setting up, confi
 - [Add-PnPStoredCredential](Add-PnPStoredCredential.md)
 - [Add-PnPTaxonomyField](Add-PnPTaxonomyField.md)
 - [Add-PnPTeamsChannel](Add-PnPTeamsChannel.md)
+- [Add-PnPTeamsChannelApp](Add-PnPTeamsChannelApp.md) <sup>1</sup>
 - [Add-PnPTeamsChannelUser](Add-PnPTeamsChannelUser.md)
 - [Add-PnPTeamsTab](Add-PnPTeamsTab.md)
 - [Add-PnPTeamsTeam](Add-PnPTeamsTeam.md)
@@ -419,6 +420,7 @@ PnP PowerShell exists out of 869 cmdlets which can help you in setting up, confi
 - [Get-PnPTaxonomySession](Get-PnPTaxonomySession.md)
 - [Get-PnPTeamsApp](Get-PnPTeamsApp.md)
 - [Get-PnPTeamsChannel](Get-PnPTeamsChannel.md)
+- [Get-PnPTeamsChannelApp](Get-PnPTeamsChannelApp.md) <sup>1</sup>
 - [Get-PnPTeamsChannelFilesFolder](Get-PnPTeamsChannelFilesFolder.md)
 - [Get-PnPTeamsChannelMessage](Get-PnPTeamsChannelMessage.md)
 - [Get-PnPTeamsChannelMessageReply](Get-PnPTeamsChannelMessageReply.md)
@@ -617,6 +619,7 @@ PnP PowerShell exists out of 869 cmdlets which can help you in setting up, confi
 - [Remove-PnPAzureADServicePrincipalAppRoleAssignment](Remove-PnPAzureADServicePrincipalAppRoleAssignment.md) <sup>2</sup>
 - [Remove-PnPAzureADServicePrincipalAssignedAppRole](Remove-PnPAzureADServicePrincipalAssignedAppRole.md) <sup>2</sup>
 - [Remove-PnPAzureADUser](Remove-PnPAzureADUser.md) <sup>2</sup>
+- [Remove-PnPBrandCenterFont](Remove-PnPBrandCenterFont.md) <sup>1</sup>
 - [Remove-PnPClientSidePage](Remove-PnPClientSidePage.md) <sup>2</sup>
 - [Remove-PnPContainer](Remove-PnPContainer.md)
 - [Remove-PnPContainerType](Remove-PnPContainerType.md)
@@ -706,6 +709,7 @@ PnP PowerShell exists out of 869 cmdlets which can help you in setting up, confi
 - [Remove-PnPTaxonomyItem](Remove-PnPTaxonomyItem.md)
 - [Remove-PnPTeamsApp](Remove-PnPTeamsApp.md)
 - [Remove-PnPTeamsChannel](Remove-PnPTeamsChannel.md)
+- [Remove-PnPTeamsChannelApp](Remove-PnPTeamsChannelApp.md) <sup>1</sup>
 - [Remove-PnPTeamsChannelUser](Remove-PnPTeamsChannelUser.md)
 - [Remove-PnPTeamsTab](Remove-PnPTeamsTab.md)
 - [Remove-PnPTeamsTag](Remove-PnPTeamsTag.md)
@@ -855,6 +859,7 @@ PnP PowerShell exists out of 869 cmdlets which can help you in setting up, confi
 - [Set-PnPMicrosoft365GroupSettings](Set-PnPMicrosoft365GroupSettings.md)
 - [Set-PnPMultiGeoCompanyAllowedDataLocation](Set-PnPMultiGeoCompanyAllowedDataLocation.md)
 - [Set-PnPMultiGeoExperience](Set-PnPMultiGeoExperience.md)
+- [Set-PnPOfficeFontCatalog](Set-PnPOfficeFontCatalog.md) <sup>1</sup>
 - [Set-PnPOrgAssetsLibrary](Set-PnPOrgAssetsLibrary.md)
 - [Set-PnPPage](Set-PnPPage.md)
 - [Set-PnPPageTextPart](Set-PnPPageTextPart.md)
@@ -946,6 +951,7 @@ PnP PowerShell exists out of 869 cmdlets which can help you in setting up, confi
 - [Submit-PnPTeamsChannelMessage](Submit-PnPTeamsChannelMessage.md)
 ## Sync
 - [Sync-PnPAppToTeams](Sync-PnPAppToTeams.md)
+- [Sync-PnPBrandCenterOfficeFont](Sync-PnPBrandCenterOfficeFont.md) <sup>1</sup>
 - [Sync-PnPSharePointUserProfilesFromAzureActiveDirectory](Sync-PnPSharePointUserProfilesFromAzureActiveDirectory.md)
 ## Test
 - [Test-PnPConnectionPermission](Test-PnPConnectionPermission.md)
