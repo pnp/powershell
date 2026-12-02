@@ -10,6 +10,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Added `Add/Get/Remove-TeamsChannelApp` cmdlets to handle operations with shared channels.
+
+### Changed
+- Changed `Submit-PnPSearchQuery -All` to sort by lowercase `docid` without brackets.
+
+### Contributors
+ - Reshmee Auckloo [reshmee011]
+
 ## [3.5.0]
 
 ### Added
