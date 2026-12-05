@@ -1,11 +1,11 @@
 ---
-tags: Available in the current Nightly Release only.
-external help file: PnP.PowerShell.dll-Help.xml
-schema: 2.0.0
-Module Name: PnP.PowerShell
-title: Get-PnPTeamsChannelApp
-online version: https://pnp.github.io/powershell/cmdlets/Get-PnPTeamsChannelApp.html
 applicable: SharePoint Online
+title: Get-PnPTeamsChannelApp
+tags: Available in the current Nightly Release only.
+Module Name: PnP.PowerShell
+schema: 2.0.0
+online version: https://pnp.github.io/powershell/cmdlets/Get-PnPTeamsChannelApp.html
+external help file: PnP.PowerShell.dll-Help.xml
 ---
   
 # Get-PnPTeamsChannelApp
