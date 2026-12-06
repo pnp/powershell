@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Management.Automation;
 using Microsoft.SharePoint.Client;
 using Microsoft.SharePoint.Client.Search.Administration;
