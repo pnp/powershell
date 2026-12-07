@@ -2,6 +2,7 @@
 using System.Management.Automation;
 using Microsoft.SharePoint.Client;
 using Microsoft.SharePoint.Client.Search.Administration;
+using PnP.PowerShell.Commands.Base;
 using PnP.PowerShell.Commands.Enums;
 using Resources = PnP.PowerShell.Commands.Properties.Resources;
 
@@ -46,7 +47,7 @@ namespace PnP.PowerShell.Commands.Search
                     }
                 case SearchConfigurationScope.Subscription:
                     {
-                        if (!ClientContext.Url.ToLower().Contains("-admin"))
+                        if (!PnPConnection.IsTenantAdminSite(ClientContext))
                         {
                             throw new InvalidOperationException(Resources.CurrentSiteIsNoTenantAdminSite);
                         }
