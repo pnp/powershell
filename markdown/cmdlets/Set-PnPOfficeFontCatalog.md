@@ -1,11 +1,11 @@
 ---
-title: Set-PnPOfficeFontCatalog
-online version: https://pnp.github.io/powershell/cmdlets/Set-PnPOfficeFontCatalog.html
 schema: 2.0.0
-applicable: SharePoint Online
 Module Name: PnP.PowerShell
+online version: https://pnp.github.io/powershell/cmdlets/Set-PnPOfficeFontCatalog.html
 tags: Available in the current Nightly Release only.
+applicable: SharePoint Online
 external help file: PnP.PowerShell.dll-Help.xml
+title: Set-PnPOfficeFontCatalog
 ---
    
 # Set-PnPOfficeFontCatalog

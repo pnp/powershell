@@ -1,11 +1,11 @@
 ---
-title: Add-PnPTeamsChannelApp
-online version: https://pnp.github.io/powershell/cmdlets/Add-PnPTeamsChannelApp.html
 schema: 2.0.0
-applicable: SharePoint Online
 Module Name: PnP.PowerShell
+online version: https://pnp.github.io/powershell/cmdlets/Add-PnPTeamsChannelApp.html
 tags: Available in the current Nightly Release only.
+applicable: SharePoint Online
 external help file: PnP.PowerShell.dll-Help.xml
+title: Add-PnPTeamsChannelApp
 ---
    
 # Add-PnPTeamsChannelApp
