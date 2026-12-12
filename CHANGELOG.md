@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - Changed `Submit-PnPSearchQuery -All` to sort by lowercase `docid` without brackets.
+- Changed `Get-PnPHubSite` to return nothing when `-Identity` refers to a site that is not a hub site, instead of returning an empty hub site properties object. [#5032](https://github.com/pnp/powershell/issues/5032)
 
 ### Contributors
  - Reshmee Auckloo [reshmee011]

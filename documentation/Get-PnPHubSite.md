@@ -24,6 +24,7 @@ Get-PnPHubSite [[-Identity] <HubSitePipeBind>] [-Connection <PnPConnection>]
 ```
 
 ## DESCRIPTION
+Retrieves the properties of all hub sites in the tenant, or of a specific hub site when `-Identity` is provided. When `-Identity` refers to a site that is not a hub site, nothing is returned.
 
 ## EXAMPLES
 
