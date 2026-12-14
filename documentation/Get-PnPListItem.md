@@ -250,6 +250,8 @@ Accept wildcard characters: False
 ### -UniqueId
 The UniqueId or GUID of the item to retrieve
 
+The list is asked for the item with that UniqueId first, which works on a list of any size. Only when no item has that UniqueId is it asked for an item with that value in its GUID column, which SharePoint refuses on a list holding more than 5,000 items.
+
 ```yaml
 Type: Guid
 Parameter Sets: By Unique Id
