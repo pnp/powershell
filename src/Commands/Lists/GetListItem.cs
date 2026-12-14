@@ -108,17 +108,28 @@ namespace PnP.PowerShell.Commands.Lists
                     }
                     viewFieldsStringBuilder.Append("</ViewFields>");
                 }
-                query.ViewXml = $"<View Scope='RecursiveAll'><Query><Where><Or><Eq><FieldRef Name='GUID'/><Value Type='Guid'>{UniqueId}</Value></Eq><Eq><FieldRef Name='UniqueId' /><Value Type='Guid'>{UniqueId}</Value></Eq></Or></Where></Query>{viewFieldsStringBuilder}</View>";
 
-                var listItem = list.GetItems(query);
-                // Call ClientContext.Load() with and without retrievalExpressions to load FieldValues, otherwise no fields will be loaded (CSOM behavior)
-                ClientContext.Load(listItem);
-                ClientContext.Load(listItem, l => l.Include(RetrievalExpressions));
-                if (IncludeContentType)
+                // SharePoint finds an item by its UniqueId without going through the whole list, but not when that is one side
+                // of an <Or>: asking for a matching GUID or UniqueId in one query is refused once the list holds more items
+                // than the list view threshold. So ask for the UniqueId first, and for the GUID only when that finds nothing.
+                // See https://github.com/pnp/powershell/issues/3860
+                ListItemCollection listItem = null;
+                foreach (var fieldName in new[] { "UniqueId", "GUID" })
                 {
-                    ClientContext.Load(listItem, l => l.Include(a => a.ContentType, a => a.ContentType.Id, a => a.ContentType.Name, a => a.ContentType.Description, a => a.ContentType.StringId));
+                    query.ViewXml = $"<View Scope='RecursiveAll'><Query><Where><Eq><FieldRef Name='{fieldName}'/><Value Type='Guid'>{UniqueId}</Value></Eq></Where></Query>{viewFieldsStringBuilder}</View>";
+
+                    listItem = list.GetItems(query);
+                    // Call ClientContext.Load() with and without retrievalExpressions to load FieldValues, otherwise no fields will be loaded (CSOM behavior)
+                    ClientContext.Load(listItem);
+                    ClientContext.Load(listItem, l => l.Include(RetrievalExpressions));
+                    if (IncludeContentType)
+                    {
+                        ClientContext.Load(listItem, l => l.Include(a => a.ContentType, a => a.ContentType.Id, a => a.ContentType.Name, a => a.ContentType.Description, a => a.ContentType.StringId));
+                    }
+                    ExecuteQueryRetryWithLookupThresholdHint(list, GetProjectedFields(query.ViewXml));
+
+                    if (listItem.Count > 0) break;
                 }
-                ExecuteQueryRetryWithLookupThresholdHint(list, GetProjectedFields(query.ViewXml));
                 WriteObject(listItem);
             }
             else
