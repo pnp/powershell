@@ -7,6 +7,7 @@ on:
       - dev
     paths: 
       - 'src/**'
+      - '.github/workflows/buildpr.yml'
   
 permissions: read-all
 
@@ -26,31 +27,85 @@ jobs:
       with:
         repository: pnp/pnpcore
         path: pnpcore
-        ref: 'dev'  
+        ref: 'dev'
     - name: Checkout PnP.PowerShell
       uses: actions/checkout@v6
       with:
         path: powershell
-    - name: Setup .NET Core
+    - name: Setup .NET
       uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: |           
-           10.0.x
-    - name: Install PnP.Core dependencies
-      run: dotnet restore
-      working-directory: pnpcore/src/sdk
-    - name: Build PnP.Core
-      run: dotnet build --configuration Debug --no-restore -p:WarningLevel=0
-      working-directory: pnpcore/src/sdk/PnP.Core
-    - name: Install PnP.Framework dependencies
-      run: dotnet restore -p:PnPCoreSdkPath="..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\netstandard2.0\PnP.Core.dll" -p:PnPCoreSdkPathNet8="..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\net8.0\PnP.Core.dll" -p:PnPCoreSdkPathNet9="..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\net9.0\PnP.Core.dll" -p:PnPCoreSdkPathNet10="..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\net10.0\PnP.Core.dll"
-      working-directory: pnpframework/src/lib
-    - name: Build PnP.Framework
-      run: dotnet build --configuration Debug --no-restore -p:WarningLevel=0 -p:PnPCoreSdkPath="..\..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\netstandard2.0\PnP.Core.dll" -p:PnPCoreSdkPathNet8="..\..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\net8.0\PnP.Core.dll" -p:PnPCoreSdkPathNet9="..\..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\net9.0\PnP.Core.dll" -p:PnPCoreSdkPathNet10="..\..\..\..\pnpcore\src\sdk\PnP.Core\bin\Debug\net10.0\PnP.Core.dll"
-      working-directory: pnpframework/src/lib/PnP.Framework
+        dotnet-version: 11.0.x
+    - name: Build local PnP dependencies
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $coreRoot = Join-Path $env:GITHUB_WORKSPACE 'pnpcore/src/sdk'
+        $frameworkProject = Join-Path $env:GITHUB_WORKSPACE 'pnpframework/src/lib/PnP.Framework/PnP.Framework.csproj'
+        $powershellProject = Join-Path $env:GITHUB_WORKSPACE 'powershell/src/Commands/PnP.PowerShell.csproj'
+        $feed = Join-Path $env:RUNNER_TEMP 'pnp-local-feed'
+        New-Item -ItemType Directory -Path $feed -Force | Out-Null
+
+        # Derive run-unique versions that satisfy and outrank the floating ranges in PnP.PowerShell.csproj.
+        $refs = (dotnet msbuild $powershellProject -getItem:PackageReference | ConvertFrom-Json).Items.PackageReference
+        if ($LASTEXITCODE -ne 0) { throw "Failed to query PackageReference items from $powershellProject." }
+        $getMinor = {
+          param([string]$id)
+          $ver = ($refs | Where-Object Identity -eq $id | Select-Object -First 1).Version
+          if ($ver -notmatch '^(\d+\.\d+)\.\*') {
+            throw "Expected floating Major.Minor.* version for $id in PnP.PowerShell.csproj, got '$ver'."
+          }
+          $Matches[1]
+        }
+        $coreVersion = "$(& $getMinor 'PnP.Core').65534-ci.$env:GITHUB_RUN_ID.$env:GITHUB_RUN_ATTEMPT"
+        $frameworkVersion = "$(& $getMinor 'PnP.Framework').65534-ci.$env:GITHUB_RUN_ID.$env:GITHUB_RUN_ATTEMPT"
+
+        $coreProjects = 'PnP.Core', 'PnP.Core.Auth', 'PnP.Core.Admin', 'PnP.Core.Provisioning'
+        foreach ($project in $coreProjects) {
+          $csproj = Join-Path $coreRoot "$project/$project.csproj"
+          dotnet build $csproj --configuration Debug -p:WarningLevel=0 "-p:PackageVersion=$coreVersion"
+          if ($LASTEXITCODE -ne 0) { throw "Building $project failed with exit code $LASTEXITCODE." }
+          dotnet pack $csproj --configuration Debug --no-build --no-restore --output $feed "-p:PackageVersion=$coreVersion"
+          if ($LASTEXITCODE -ne 0) { throw "Packing $project failed with exit code $LASTEXITCODE." }
+        }
+
+        # Pack PnP.Framework against the local PnP.Core feed (no per-TFM PnPCoreSdkPath* properties).
+        dotnet pack $frameworkProject --configuration Debug --output $feed -p:WarningLevel=0 `
+          "-p:PackageVersion=$frameworkVersion" `
+          "-p:RestoreAdditionalProjectSources=$feed"
+        if ($LASTEXITCODE -ne 0) { throw "Building PnP.Framework failed with exit code $LASTEXITCODE." }
+
+        $fwAssetsPath = (dotnet msbuild $frameworkProject -getProperty:ProjectAssetsFile).Trim()
+        $fwAssets = Get-Content $fwAssetsPath -Raw | ConvertFrom-Json -AsHashtable
+        foreach ($tfm in $fwAssets.targets.Keys) {
+          if (-not $fwAssets.targets[$tfm].ContainsKey("PnP.Core/$coreVersion")) {
+            throw "PnP.Framework ($tfm) did not resolve local PnP.Core/$coreVersion."
+          }
+        }
+
+        "RestoreAdditionalProjectSources=$feed" >> $env:GITHUB_ENV
+        "PNP_CI_CORE_VERSION=$coreVersion" >> $env:GITHUB_ENV
+        "PNP_CI_FRAMEWORK_VERSION=$frameworkVersion" >> $env:GITHUB_ENV
     - name: Install PnP.PowerShell dependencies
-      run: dotnet restore -p:PnPFrameworkPath="..\..\..\pnpframework\src\lib\" -p:PnPCoreSdkPath="..\..\..\pnpcore\src\sdk\"
+      shell: pwsh
       working-directory: powershell/src
+      run: |
+        $ErrorActionPreference = 'Stop'
+        dotnet restore PnP.PowerShell.sln
+        if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed with exit code $LASTEXITCODE." }
+
+        $assetsPath = (dotnet msbuild Commands/PnP.PowerShell.csproj -getProperty:ProjectAssetsFile).Trim()
+        $assets = Get-Content $assetsPath -Raw | ConvertFrom-Json -AsHashtable
+        foreach ($tfm in $assets.targets.Keys) {
+          foreach ($pkg in 'PnP.Core', 'PnP.Core.Auth', 'PnP.Core.Admin', 'PnP.Core.Provisioning') {
+            if (-not $assets.targets[$tfm].ContainsKey("$pkg/$env:PNP_CI_CORE_VERSION")) {
+              throw "PnP.PowerShell ($tfm) did not resolve local $pkg/$env:PNP_CI_CORE_VERSION."
+            }
+          }
+          if (-not $assets.targets[$tfm].ContainsKey("PnP.Framework/$env:PNP_CI_FRAMEWORK_VERSION")) {
+            throw "PnP.PowerShell ($tfm) did not resolve local PnP.Framework/$env:PNP_CI_FRAMEWORK_VERSION."
+          }
+        }
     - name: Build PnP.PowerShell
-      run: dotnet build --configuration Debug --no-restore -p:PnPFrameworkPath="/Users/runner/work/powershell/powershell/pnpframework/src/lib/" -p:PnPCoreSdkPath="/Users/runner/work/powershell/powershell/pnpcore/src/sdk/"
+      run: dotnet build PnP.PowerShell.sln --configuration Debug --no-restore
       working-directory: powershell/src
