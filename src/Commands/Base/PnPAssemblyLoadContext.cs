@@ -29,7 +29,7 @@ namespace PnP.PowerShell.Commands.Base
     /// already loaded. Here, PnP.Framework/PnP.Core are handed to this context and their Microsoft.Extensions.*
     /// dependencies are resolved <i>by this context</i>, never against the host's copies.
     ///
-    /// Assemblies we do NOT ship (the shared framework, PowerShell, System.Text.Json, System.Management.Automation,
+    /// Assemblies we do NOT ship (the shared framework, PowerShell, System.Management.Automation,
     /// etc.) deliberately return <c>null</c> from <see cref="Load"/> so they fall back to the default context and
     /// remain a single, shared identity across the ALC boundary. Keep that rule in mind: any type that crosses
     /// the boundary between PnP.PowerShell.dll (default context) and this context must come from an assembly that
@@ -143,8 +143,8 @@ namespace PnP.PowerShell.Commands.Base
 
         /// <summary>
         /// True for assemblies whose types cross the boundary with the default context AND for which sharing a
-        /// host copy that is recent enough is safe/required (the MSAL family, and System.Text.Json which is always a
-        /// shared framework assembly). Deliberately excludes Microsoft.Extensions.* so those stay strictly isolated.
+        /// host copy that is recent enough is safe/required (the MSAL family and System.Text.Json).
+        /// Deliberately excludes Microsoft.Extensions.* so those stay strictly isolated.
         /// </summary>
         private static bool IsSharedBoundaryAssembly(string simpleName)
         {
@@ -156,10 +156,19 @@ namespace PnP.PowerShell.Commands.Base
         /// Returns true when the default context provides a boundary assembly instead of this context. This is the
         /// case when the default context already holds a copy that is at least the version we ship, or a copy of an
         /// assembly we do not ship. A Microsoft.Identity.Client.* assembly only defers when Microsoft.Identity.Client
-        /// itself defers, so our own MSAL is never combined with an MSAL extension of the host.
+        /// itself defers, so our own MSAL is never combined with an MSAL extension of the host. JSON's encoder and
+        /// pipeline dependencies follow JSON's resolved assembly, keeping its public API types in the same context
+        /// even if the host loads another JSON copy later.
         /// </summary>
         internal bool DefersToDefaultContext(string simpleName)
         {
+            if (simpleName.Equals("System.Text.Encodings.Web", StringComparison.OrdinalIgnoreCase)
+                || simpleName.Equals("System.IO.Pipelines", StringComparison.OrdinalIgnoreCase))
+            {
+                var json = LoadFromAssemblyName(new AssemblyName("System.Text.Json"));
+                return GetLoadContext(json) == Default;
+            }
+
             if (!IsSharedBoundaryAssembly(simpleName))
             {
                 return false;
