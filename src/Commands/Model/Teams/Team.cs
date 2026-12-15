@@ -1,6 +1,7 @@
 ﻿using PnP.PowerShell.Commands.Model.Graph;
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace PnP.PowerShell.Commands.Model.Teams
@@ -55,7 +56,7 @@ namespace PnP.PowerShell.Commands.Model.Teams
         /// </summary>
         public List<TeamAppInstance> Apps { get; private set; } = new List<TeamAppInstance>();
 
-        [JsonConverter(typeof(JsonStringEnumConverter))]
+        [JsonConverter(typeof(TeamSpecializationConverter))]
         public TeamSpecialization Specialization { get; set; }
 
         /// <summary>
@@ -143,7 +144,49 @@ namespace PnP.PowerShell.Commands.Model.Teams
         /// <summary>
         /// Team type for an optimized experience for staff in an organization, where a staff leader, like a principal, is the admin and teachers are members in a team that comes with a specialized notebook.
         /// </summary>
-        EducationStaff
+        EducationStaff,
+        /// <summary>
+        /// Indicates a value returned by Microsoft Graph that is not known by this version of PnP PowerShell.
+        /// </summary>
+        UnknownFutureValue = 7
+    }
+
+    /// <summary>
+    /// Converts the team specialization returned by Microsoft Graph. Graph can
+    /// return a null or unknown value shortly after a team is created, which
+    /// must not fail deserialization of the whole team.
+    /// </summary>
+    internal class TeamSpecializationConverter : JsonConverter<TeamSpecialization>
+    {
+        public override TeamSpecialization Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            if (reader.TokenType == JsonTokenType.Null)
+            {
+                return TeamSpecialization.None;
+            }
+
+            if (reader.TokenType == JsonTokenType.Number)
+            {
+                return reader.TryGetInt32(out var numericValue) && Enum.IsDefined(typeof(TeamSpecialization), numericValue)
+                    ? (TeamSpecialization)numericValue
+                    : TeamSpecialization.UnknownFutureValue;
+            }
+
+            var value = reader.GetString();
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return TeamSpecialization.None;
+            }
+
+            return Enum.TryParse<TeamSpecialization>(value, true, out var specialization) && Enum.IsDefined(typeof(TeamSpecialization), specialization)
+                ? specialization
+                : TeamSpecialization.UnknownFutureValue;
+        }
+
+        public override void Write(Utf8JsonWriter writer, TeamSpecialization value, JsonSerializerOptions options)
+        {
+            writer.WriteStringValue(value.ToString());
+        }
     }
 
 
