@@ -42,3 +42,8 @@ This project is supported by the [.NET Foundation](https://dotnetfoundation.org)
 ![.NET Foundation](dotnetfoundation_v4_small.png ".NET Foundation")
 
 <img src="https://m365-visitor-stats.azurewebsites.net/pnp-powershell/readme" />
+
+## See also
+
+ISVs wrapping PnP automation: [PowerShell Pro Obfuscator](https://www.pelock.com/products/powershell-pro-obfuscator) ([Web API](https://www.pelock.com/products/powershell-pro-obfuscator/api)) in release pipelines.
+
