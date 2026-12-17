@@ -16,6 +16,17 @@ namespace PnP.PowerShell.Commands.Admin
             if (Identity != null)
             {
                 var hubSiteProperties = Identity.GetHubSite(Tenant);
+                try
+                {
+                    // Retrieving the ID of a site which is not a hub site raises a
+                    // ServerObjectNullReferenceException, as in GetHubSiteChild
+                    hubSiteProperties.EnsureProperty(h => h.ID);
+                }
+                catch (ServerObjectNullReferenceException)
+                {
+                    // The site exists but is not a hub site, return nothing
+                    return;
+                }
                 AdminContext.Load(hubSiteProperties);
                 AdminContext.ExecuteQueryRetry();
                 WriteObject(hubSiteProperties);
