@@ -105,7 +105,7 @@ namespace PnP.PowerShell.Commands.Base
         /// <summary>
         /// Static access token used to set up the connection
         /// </summary>
-        public string AccessToken { get; protected set; }
+        internal string AccessToken { get; private set; }
 
         /// <summary>
         /// Url of the SharePoint Online site to connect to
