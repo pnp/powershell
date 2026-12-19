@@ -6,7 +6,7 @@ description: Full cmdlet reference for PnP PowerShell.
 
 # PnP PowerShell cmdlets
 
-PnP PowerShell exists out of 875 cmdlets which can help you in setting up, configuring, maintaining and using various Microsoft 365 products from one single connection. Each of the cmdlets is documented to aid in learning how to use it. Find the available cmdlets below. 
+PnP PowerShell exists out of 872 cmdlets which can help you in setting up, configuring, maintaining and using various Microsoft 365 products from one single connection. Each of the cmdlets is documented to aid in learning how to use it. Find the available cmdlets below. 
  
 <sup>1</sup>: Only available in the latest nightly build. All the others can also be used using the latest stable release.  
 <sup>2</sup>: Cmdlet is an alias of another cmdlet, used to provide backwards compatibility.
@@ -158,7 +158,6 @@ PnP PowerShell exists out of 875 cmdlets which can help you in setting up, confi
 - [Disable-PnPFeature](Disable-PnPFeature.md)
 - [Disable-PnPFlow](Disable-PnPFlow.md)
 - [Disable-PnPPageScheduling](Disable-PnPPageScheduling.md)
-- [Disable-PnPPowerShellTelemetry](Disable-PnPPowerShellTelemetry.md)
 - [Disable-PnPSharingForNonOwnersOfSite](Disable-PnPSharingForNonOwnersOfSite.md)
 - [Disable-PnPSiteClassification](Disable-PnPSiteClassification.md)
 - [Disable-PnPTenantServicePrincipal](Disable-PnPTenantServicePrincipal.md)
@@ -170,7 +169,6 @@ PnP PowerShell exists out of 875 cmdlets which can help you in setting up, confi
 - [Enable-PnPFeature](Enable-PnPFeature.md)
 - [Enable-PnPFlow](Enable-PnPFlow.md)
 - [Enable-PnPPageScheduling](Enable-PnPPageScheduling.md)
-- [Enable-PnPPowerShellTelemetry](Enable-PnPPowerShellTelemetry.md)
 - [Enable-PnPPriviledgedIdentityManagement](Enable-PnPPriviledgedIdentityManagement.md) <sup>2</sup>
 - [Enable-PnPPrivilegedIdentityManagement](Enable-PnPPrivilegedIdentityManagement.md)
 - [Enable-PnPSiteClassification](Enable-PnPSiteClassification.md)
@@ -357,7 +355,6 @@ PnP PowerShell exists out of 875 cmdlets which can help you in setting up, confi
 - [Get-PnPPowerPlatformCustomConnector](Get-PnPPowerPlatformCustomConnector.md)
 - [Get-PnPPowerPlatformEnvironment](Get-PnPPowerPlatformEnvironment.md)
 - [Get-PnPPowerPlatformSolution](Get-PnPPowerPlatformSolution.md)
-- [Get-PnPPowerShellTelemetryEnabled](Get-PnPPowerShellTelemetryEnabled.md)
 - [Get-PnPPriviledgedIdentityManagementEligibleAssignment](Get-PnPPriviledgedIdentityManagementEligibleAssignment.md) <sup>2</sup>
 - [Get-PnPPriviledgedIdentityManagementRole](Get-PnPPriviledgedIdentityManagementRole.md) <sup>2</sup>
 - [Get-PnPPrivilegedIdentityManagementEligibleAssignment](Get-PnPPrivilegedIdentityManagementEligibleAssignment.md)

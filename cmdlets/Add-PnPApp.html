@@ -88,12 +88,21 @@
 <h1 id="add-pnpapp">Add-PnPApp</h1>
 
 <h2 id="synopsis">SYNOPSIS</h2>
+<p><strong>Required Permissions</strong></p>
+<ul>
+<li>SharePoint: depends on <code>-Scope</code> and the authentication mode. App-only uploads and replacements in the tenant app catalog require <code>SharePointTenantSettings.ReadWrite.All</code> on <strong>Office 365 SharePoint Online</strong> for the tenant App Catalog write check, in addition to the other permissions required by the workflow. This additional requirement does not apply to delegated authentication or <code>-Scope Site</code>. See <a href="https://learn.microsoft.com/en-us/sharepoint/dev/spfx/tenant-app-catalog-app-only-permissions">Microsoft's tenant App Catalog app-only permission requirements</a>.</li>
+</ul>
 <p>Add/uploads an available app to the app catalog</p>
 <h2 id="syntax">SYNTAX</h2>
 <pre><code class="lang-powershell">Add-PnPApp [-Path] &lt;String&gt; [-Scope &lt;AppCatalogScope&gt;] [-Overwrite] [-Timeout &lt;Int32&gt;] [-Publish [-SkipFeatureDeployment]] [-Connection &lt;PnPConnection&gt;] [-Force &lt;SwitchParameter&gt;]
 </code></pre>
 <h2 id="description">DESCRIPTION</h2>
 <p>Allows to upload an app to the app catalog at tenant or site collection level. By specifying <code>-Publish</code> option it is possible to deploy/trust it at the same time.</p>
+<h3 id="app-only-tenant-app-catalog-uploads">App-only tenant app catalog uploads</h3>
+<p>Microsoft's planned cutoff for using <code>Sites.ReadWrite.All</code> alone for affected tenant app catalog writes is <strong>January 31, 2027</strong>. This affects both new uploads and replacements using <code>-Overwrite</code>, including packages that do not register a tenant-wide extension.</p>
+<p>Before the cutoff, add the <strong>application</strong> permission <code>SharePointTenantSettings.ReadWrite.All</code> under <strong>Office 365 SharePoint Online</strong> on the application registration, grant tenant administrator consent, reconnect to acquire a new SharePoint access token, and retest the upload. The permission with the same name under <strong>Microsoft Graph</strong> does not satisfy this SharePoint check. Retain the other site or tenant permissions required by your workflow.</p>
+<p>Delegated authentication and site collection app catalogs (<code>-Scope Site</code>) are not affected by this additional requirement. It does not apply to read-only or delete operations, or to the runtime use of already deployed solutions.</p>
+<p>If an app-only tenant upload is denied, verify the SharePoint resource, administrator consent, the new token's <code>roles</code> claim, and the existing workflow permissions. See <a href="https://learn.microsoft.com/en-us/sharepoint/dev/spfx/tenant-app-catalog-app-only-permissions">Configure app-only permissions for tenant App Catalog operations</a>.</p>
 <h2 id="examples">EXAMPLES</h2>
 <h3 id="example-1">EXAMPLE 1</h3>
 <pre><code class="lang-powershell">Add-PnPApp -Path ./myapp.sppkg
@@ -195,6 +204,7 @@ Accept pipeline input: False
 Accept wildcard characters: False
 </code></pre>
 <h2 id="related-links">RELATED LINKS</h2>
+<p><a href="https://learn.microsoft.com/en-us/sharepoint/dev/spfx/tenant-app-catalog-app-only-permissions">Configure app-only permissions for tenant App Catalog operations</a></p>
 <p><a href="https://aka.ms/m365pnp">Microsoft 365 Patterns and Practices</a></p>
 
 </article>

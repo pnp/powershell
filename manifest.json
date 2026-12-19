@@ -1827,16 +1827,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "cmdlets/Disable-PnPPowerShellTelemetry.md",
-      "output": {
-        ".html": {
-          "relative_path": "cmdlets/Disable-PnPPowerShellTelemetry.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "cmdlets/Disable-PnPSharingForNonOwnersOfSite.md",
       "output": {
         ".html": {
@@ -1921,16 +1911,6 @@
       "output": {
         ".html": {
           "relative_path": "cmdlets/Enable-PnPPageScheduling.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "cmdlets/Enable-PnPPowerShellTelemetry.md",
-      "output": {
-        ".html": {
-          "relative_path": "cmdlets/Enable-PnPPowerShellTelemetry.html"
         }
       },
       "version": ""
@@ -3751,16 +3731,6 @@
       "output": {
         ".html": {
           "relative_path": "cmdlets/Get-PnPPowerPlatformSolution.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "cmdlets/Get-PnPPowerShellTelemetryEnabled.md",
-      "output": {
-        ".html": {
-          "relative_path": "cmdlets/Get-PnPPowerShellTelemetryEnabled.html"
         }
       },
       "version": ""

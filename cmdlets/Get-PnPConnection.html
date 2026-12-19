@@ -93,7 +93,7 @@
 <pre><code class="lang-powershell">Get-PnPConnection [-Connection &lt;PnPConnection&gt;] 
 </code></pre>
 <h2 id="description">DESCRIPTION</h2>
-<p>Returns a PnP PowerShell Connection for use with the -Connection parameter on other cmdlets.</p>
+<p>Returns a PnP PowerShell Connection for use with the -Connection parameter on other cmdlets. This includes authentication-only connections made with Connect-PnPOnline without <code>-Url</code>, which hold no SharePoint context.</p>
 <h2 id="examples">EXAMPLES</h2>
 <h3 id="example-1">EXAMPLE 1</h3>
 <pre><code class="lang-powershell">$ctx = Get-PnPConnection

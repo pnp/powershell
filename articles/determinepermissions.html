@@ -225,6 +225,19 @@ Get-PnPCommandPermission | Where-Object ApplicationAvailable -eq $false
 <pre><code class="lang-powershell">Grant-PnPAzureADAppSitePermission -AppId &quot;&lt;Client ID of your Entra ID applicarion registration&gt;&quot; -DisplayName &quot;PnP PowerShell&quot; -Permissions Read -Site &lt;url of the SharePoint Online site to which you will connect&gt;
 </code></pre>
 <p>In order to be able to run this cmdlet, you will need to connect to PnP PowerShell using preferably another Entra ID application registration which will have the <code>AllSites.FullControl</code> permission on the delegate scope on SharePoint set to it and being logged on with a Global Administrator or SharePoint Administrator privileged account.</p>
+<h3 id="app-only-writes-to-the-tenant-app-catalog">App-only writes to the tenant app catalog</h3>
+<p>App-only uploads or replacements of packages in the tenant app catalog, such as <a href="../cmdlets/Add-PnPApp.html">Add-PnPApp</a> with <code>-Scope Tenant</code> (the default), require <code>SharePointTenantSettings.ReadWrite.All</code> on <strong>Office 365 SharePoint Online</strong> for the tenant App Catalog write check. Direct additions or updates to the <strong>Tenant-Wide Extensions</strong> list and updates to package catalog items are also affected, including when using general-purpose file or list item cmdlets against these resources.</p>
+<p>Microsoft's planned cutoff for <code>Sites.ReadWrite.All</code> alone is <strong>January 31, 2027</strong>. Before that date:</p>
+<ol>
+<li>Add <code>SharePointTenantSettings.ReadWrite.All</code> as an <strong>application</strong> permission under <strong>Office 365 SharePoint Online</strong> on the application registration used by the workflow.</li>
+<li>Grant tenant administrator consent.</li>
+<li>Reconnect so the workflow acquires a new SharePoint access token.</li>
+<li>Retest the affected uploads and updates.</li>
+</ol>
+<p>The identically named <strong>Microsoft Graph</strong> permission is a separate application role and does not satisfy a SharePoint REST or CSOM authorization check. The new permission does not replace the other site or tenant permissions required by your workflow.</p>
+<p>This additional check does <strong>not</strong> apply to delegated authentication, read-only operations, delete operations, site collection app catalogs, or the runtime use of already deployed solutions. Do not grant this permission merely because a script uses SPFx or PnP PowerShell.</p>
+<p><a href="../cmdlets/Get-PnPCommandPermission.html">Get-PnPCommandPermission</a> reports the requirement for <code>Add-PnPApp</code> as resource-dependent, with guidance for <code>-Scope</code>. General-purpose file and list item cmdlets cannot determine this special requirement from their command name alone. A token permission check is not a substitute for retesting the affected operation.</p>
+<p>See <a href="https://learn.microsoft.com/en-us/sharepoint/dev/spfx/tenant-app-catalog-app-only-permissions">Configure app-only permissions for tenant App Catalog operations</a> for the current requirements and authorization troubleshooting.</p>
 <h2 id="adding-additional-permissions-as-needed">Adding additional permissions as needed</h2>
 <p>Once you've se the minimum permissions as described above, you can go ahead and test using your Entra ID application registration to connect to SharePoint Online using <a href="authentication.html">one of the available connect options</a>. You can add <code>-ValidateConnection -Verbose</code> to your <code>Connect-PnPOnline</code> cmdlet to instruct it to test the connection once established.</p>
 <p>Now you likely want to perform more than just a simple read using PnP PowerShell. Read on below to find out what you can do to find out about the additional permissions your application registration might need to operate correctly.</p>
