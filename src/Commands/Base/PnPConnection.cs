@@ -518,7 +518,25 @@ namespace PnP.PowerShell.Commands.Base
             }
 
             // Set up the AuthenticationManager in PnP Framework to use a Managed Identity context
-            using (var authManager = Framework.AuthenticationManager.CreateWithManagedIdentity(null, null, managedIdentityType, managedIdentityUserAssignedIdentifier, azureEnvironment: azureEnvironment))
+            var authManager = Framework.AuthenticationManager.CreateWithManagedIdentity(null, null, managedIdentityType, managedIdentityUserAssignedIdentifier, azureEnvironment: azureEnvironment);
+
+            if (url == null)
+            {
+                // Authentication-only connection: there is no ClientContext to hold on to the AuthenticationManager,
+                // so keep it on the connection for TokenHandler to acquire tokens with.
+                return new PnPConnection(null, ConnectionType.O365, null, null, tenantAdminUrl, PnPPSVersionTag, InitializationType.ManagedIdentity)
+                {
+                    UserAssignedManagedIdentityObjectId = userAssignedManagedIdentityObjectId,
+                    UserAssignedManagedIdentityClientId = userAssignedManagedIdentityClientId,
+                    UserAssignedManagedIdentityAzureResourceId = userAssignedManagedIdentityAzureResourceId,
+                    ConnectionMethod = ConnectionMethod.ManagedIdentity,
+                    AuthenticationManager = authManager,
+                    AzureEnvironment = azureEnvironment,
+                    _graphEndPoint = GetGraphEndPoint(azureEnvironment),
+                };
+            }
+
+            using (authManager)
             {
                 PnPClientContext context = null;
                 ConnectionType connectionType = ConnectionType.O365;
