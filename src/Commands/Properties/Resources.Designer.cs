@@ -61,96 +61,6 @@ namespace PnP.PowerShell.Commands.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized error for Enterprise Wiki capabilities without publishing page conversion.
-        /// </summary>
-        internal static string EnterpriseWikiCapabilitiesRequirePublishingPage {
-            get {
-                return ResourceManager.GetString("EnterpriseWikiCapabilitiesRequirePublishingPage", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string describing an app-only token cache that could not be cleared.
-        /// </summary>
-        internal static string PersistedLoginCacheNotCleared {
-            get {
-                return ResourceManager.GetString("PersistedLoginCacheNotCleared", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string describing a failed persisted login cleanup and how to retry.
-        /// </summary>
-        internal static string PersistedLoginClearFailed {
-            get {
-                return ResourceManager.GetString("PersistedLoginClearFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized warning for a connection without a persisted login registration.
-        /// </summary>
-        internal static string PersistedLoginNotFound {
-            get {
-                return ResourceManager.GetString("PersistedLoginNotFound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized warning for token data left after a registration could not be saved.
-        /// </summary>
-        internal static string PersistedLoginRollbackFailed {
-            get {
-                return ResourceManager.GetString("PersistedLoginRollbackFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized error for unavailable secure app-only token storage.
-        /// </summary>
-        internal static string PersistedLoginSecureStorageUnavailable {
-            get {
-                return ResourceManager.GetString("PersistedLoginSecureStorageUnavailable", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized warning for connecting without unavailable secure token storage.
-        /// </summary>
-        internal static string PersistedLoginSecureStorageWarning {
-            get {
-                return ResourceManager.GetString("PersistedLoginSecureStorageWarning", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized error for invalid persisted login settings.
-        /// </summary>
-        internal static string PersistedLoginSettingsInvalid {
-            get {
-                return ResourceManager.GetString("PersistedLoginSettingsInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized error for an explicit persistence request with unreadable settings.
-        /// </summary>
-        internal static string PersistedLoginSettingsUnavailable {
-            get {
-                return ResourceManager.GetString("PersistedLoginSettingsUnavailable", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized warning for continuing without unreadable persisted login settings.
-        /// </summary>
-        internal static string PersistedLoginSettingsWarning {
-            get {
-                return ResourceManager.GetString("PersistedLoginSettingsWarning", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to No URL specified nor does the provided access token contain an audience.
         /// </summary>
         internal static string AccessTokenConnectFailed {
@@ -358,12 +268,7 @@ namespace PnP.PowerShell.Commands.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The new location will use the following addresses for OneDrive and SharePoint sites:
-        ///
-        ///{0}
-        ///{1}
-        ///
-        ///.
+        ///   Looks up a localized string similar to The new location will use the following addresses for OneDrive and SharePoint sites:  {0} {1}  .
         /// </summary>
         internal static string CrossGeoWarningAddAdlMessage {
             get {
@@ -390,10 +295,7 @@ namespace PnP.PowerShell.Commands.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Any remaining user data in this location will be permanently deleted. This includes all OneDrive for Business data, SharePoint sites and Group sites. Make sure all data is moved to another location before continuing.
-        ///
-        ///If you delete this location, you won&apos;t be able to restore it.
-        ///.
+        ///   Looks up a localized string similar to Any remaining user data in this location will be permanently deleted. This includes all OneDrive for Business data, SharePoint sites and Group sites. Make sure all data is moved to another location before continuing.  If you delete this location, you won&apos;t be able to restore it. .
         /// </summary>
         internal static string CrossGeoWarningRemoveAdl {
             get {
@@ -456,6 +358,15 @@ namespace PnP.PowerShell.Commands.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to EnableEnterpriseWikiCapabilities requires PublishingPage. Use -PublishingPage -EnableEnterpriseWikiCapabilities to convert an Enterprise Wiki publishing page..
+        /// </summary>
+        internal static string EnterpriseWikiCapabilitiesRequirePublishingPage {
+            get {
+                return ResourceManager.GetString("EnterpriseWikiCapabilitiesRequirePublishingPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter your credentials.
         /// </summary>
         internal static string EnterYourCredentials {
@@ -496,8 +407,7 @@ namespace PnP.PowerShell.Commands.Properties {
         /// </summary>
         internal static string GetTenantSite_ExecuteCmdlet_This_request_can_take_a_long_time_to_execute__Continue_ {
             get {
-                return ResourceManager.GetString("GetTenantSite_ExecuteCmdlet_This_request_can_take_a_long_time_to_execute__Continu" +
-                        "e_", resourceCulture);
+                return ResourceManager.GetString("GetTenantSite_ExecuteCmdlet_This_request_can_take_a_long_time_to_execute__Continue_", resourceCulture);
             }
         }
         
@@ -646,42 +556,6 @@ namespace PnP.PowerShell.Commands.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There are no existing SharePoint Online tenant rename jobs..
-        /// </summary>
-        internal static string TenantRenameJobNotFound {
-            get {
-                return ResourceManager.GetString("TenantRenameJobNotFound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} The rename may still have been scheduled, so do not run Start-PnPTenantRename again yet. Run Get-PnPTenantRenameStatus to check whether the job exists. For more guidance, visit https://aka.ms/SPOTenantRename..
-        /// </summary>
-        internal static string TenantRenameScheduleTimedOut {
-            get {
-                return ResourceManager.GetString("TenantRenameScheduleTimedOut", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The request to stop the tenant rename job completed at {0} (UTC). Run Get-PnPTenantRenameStatus to check the state of the job..
-        /// </summary>
-        internal static string TenantRenameStopRequested {
-            get {
-                return ResourceManager.GetString("TenantRenameStopRequested", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The tenant rename job was returned, but the progress of its site renames could not be retrieved, so InProgress, Renamed and AttentionRequired are empty. {0}.
-        /// </summary>
-        internal static string TenantRenameSiteProgressUnavailable {
-            get {
-                return ResourceManager.GetString("TenantRenameSiteProgressUnavailable", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to SharePoint PnP PowerShell Library ({0}).
         /// </summary>
         internal static string OfficeDevPnPPowerShellLibrary0 {
@@ -696,6 +570,87 @@ namespace PnP.PowerShell.Commands.Properties {
         internal static string ParameterSetNotImplemented {
             get {
                 return ResourceManager.GetString("ParameterSetNotImplemented", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The persisted app-only token cache still contains data after clearing it..
+        /// </summary>
+        internal static string PersistedLoginCacheNotCleared {
+            get {
+                return ResourceManager.GetString("PersistedLoginCacheNotCleared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to clear the persisted login. The connection has been retained. For an app-only connection, its registration has also been retained. Restore access to secure storage and retry Disconnect-PnPOnline -ClearPersistedLogin..
+        /// </summary>
+        internal static string PersistedLoginClearFailed {
+            get {
+                return ResourceManager.GetString("PersistedLoginClearFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No persisted login was found for {0} with client ID {1}, so no persisted login registration was removed. Use Get-PnPPersistedLogin to list the registered persisted logins..
+        /// </summary>
+        internal static string PersistedLoginNotFound {
+            get {
+                return ResourceManager.GetString("PersistedLoginNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saving the persisted login registration failed, and its app-only token cache could not be removed: {0}. Token data may remain in secure storage..
+        /// </summary>
+        internal static string PersistedLoginRollbackFailed {
+            get {
+                return ResourceManager.GetString("PersistedLoginRollbackFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Secure persistence for the app-only token cache is unavailable on this machine, so the persisted app-only login cache cannot be initialized or reused..
+        /// </summary>
+        internal static string PersistedLoginSecureStorageUnavailable {
+            get {
+                return ResourceManager.GetString("PersistedLoginSecureStorageUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Secure persistence for the app-only token cache is unavailable. Connecting without the persisted login cache, so this token will not be reused across sessions. The existing registration and any previously stored tokens have not been removed. Restore access to secure storage before retrying with -PersistLogin or running Disconnect-PnPOnline -ClearPersistedLogin..
+        /// </summary>
+        internal static string PersistedLoginSecureStorageWarning {
+            get {
+                return ResourceManager.GetString("PersistedLoginSecureStorageWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The persisted login settings must contain a settings object without null cache registrations..
+        /// </summary>
+        internal static string PersistedLoginSettingsInvalid {
+            get {
+                return ResourceManager.GetString("PersistedLoginSettingsInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to read the persisted login settings. Repair the settings file or restore read access before connecting with -PersistLogin. No token has been acquired or written by this connection attempt..
+        /// </summary>
+        internal static string PersistedLoginSettingsUnavailable {
+            get {
+                return ResourceManager.GetString("PersistedLoginSettingsUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to read the persisted login settings: {0} Connecting without the persisted login cache. Existing settings and cached tokens have not been changed. Repair the settings file or restore read access before using persisted login..
+        /// </summary>
+        internal static string PersistedLoginSettingsWarning {
+            get {
+                return ResourceManager.GetString("PersistedLoginSettingsWarning", resourceCulture);
             }
         }
         
@@ -1056,6 +1011,42 @@ namespace PnP.PowerShell.Commands.Properties {
         internal static string SiteNotFound {
             get {
                 return ResourceManager.GetString("SiteNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no existing SharePoint Online tenant rename jobs..
+        /// </summary>
+        internal static string TenantRenameJobNotFound {
+            get {
+                return ResourceManager.GetString("TenantRenameJobNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} The rename may still have been scheduled, so do not run Start-PnPTenantRename again yet. Run Get-PnPTenantRenameStatus to check whether the job exists. For more guidance, visit https://aka.ms/SPOTenantRename..
+        /// </summary>
+        internal static string TenantRenameScheduleTimedOut {
+            get {
+                return ResourceManager.GetString("TenantRenameScheduleTimedOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tenant rename job was returned, but the progress of its site renames could not be retrieved, so InProgress, Renamed and AttentionRequired are empty. {0}.
+        /// </summary>
+        internal static string TenantRenameSiteProgressUnavailable {
+            get {
+                return ResourceManager.GetString("TenantRenameSiteProgressUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The request to stop the tenant rename job completed at {0} (UTC). Run Get-PnPTenantRenameStatus to check the state of the job..
+        /// </summary>
+        internal static string TenantRenameStopRequested {
+            get {
+                return ResourceManager.GetString("TenantRenameStopRequested", resourceCulture);
             }
         }
         
