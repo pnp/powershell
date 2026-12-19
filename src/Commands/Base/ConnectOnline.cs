@@ -835,6 +835,11 @@ namespace PnP.PowerShell.Commands.Base
         {
             LogDebug("Connecting using information from environment variables");
 
+            if (string.IsNullOrEmpty(Url) && TransformationOnPrem)
+            {
+                throw new PSArgumentException("The -TransformationOnPrem parameter requires -Url because it creates a SharePoint context.", nameof(Url));
+            }
+
             string username = Environment.GetEnvironmentVariable("AZURE_USERNAME") ?? Environment.GetEnvironmentVariable("ENTRAID_USERNAME");
             string password = Environment.GetEnvironmentVariable("AZURE_PASSWORD") ?? Environment.GetEnvironmentVariable("ENTRAID_PASSWORD");
             string azureClientId = Environment.GetEnvironmentVariable("AZURE_CLIENT_ID") ?? Environment.GetEnvironmentVariable("ENTRAID_APP_ID") ?? Environment.GetEnvironmentVariable("ENTRAID_CLIENT_ID");

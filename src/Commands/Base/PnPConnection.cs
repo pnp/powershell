@@ -333,7 +333,7 @@ namespace PnP.PowerShell.Commands.Base
 
             if (string.IsNullOrEmpty(url))
             {
-                authManager.GetAccessToken($"https://{GetGraphEndPoint(azureEnvironment)}/.default");
+                authManager.GetAccessTokenAsync([$"https://{GetGraphEndPoint(azureEnvironment)}/.default"], cancellationTokenSource.Token).GetAwaiter().GetResult();
                 return new PnPConnection(null, ConnectionType.O365, null, null, null, PnPPSVersionTag, InitializationType.DeviceLogin)
                 {
                     ConnectionMethod = ConnectionMethod.DeviceLogin,
@@ -735,7 +735,7 @@ namespace PnP.PowerShell.Commands.Base
             }
             if (uri == null)
             {
-                authManager.GetAccessToken($"https://{GetGraphEndPoint(azureEnvironment)}/.default");
+                authManager.GetAccessTokenAsync([$"https://{GetGraphEndPoint(azureEnvironment)}/.default"], cancellationTokenSource.Token).GetAwaiter().GetResult();
                 return new PnPConnection(null, ConnectionType.O365, null, clientId, null, null, tenantAdminUrl, PnPPSVersionTag, InitializationType.ClientIDCertificate)
                 {
                     ConnectionMethod = ConnectionMethod.Credentials,
@@ -1359,16 +1359,25 @@ namespace PnP.PowerShell.Commands.Base
         {
             var uri = new Uri(url);
             var baseAuthority = uri.Authority;
-            if (!baseAuthority.Contains(".sharepoint.", StringComparison.OrdinalIgnoreCase))
+            // SharePoint hosts are <tenant>[-admin|-my].sharepoint.<tld>, or .sharepoint-mil.us for USGovDoD.
+            // Anything else (e.g. the Graph endpoint used for authentication-only connections) is kept as is.
+            if (!baseAuthority.Contains(".sharepoint.", StringComparison.OrdinalIgnoreCase) &&
+                !baseAuthority.Contains(".sharepoint-mil.", StringComparison.OrdinalIgnoreCase))
             {
                 return [uri.GetLeftPart(UriPartial.Authority).TrimEnd('/')];
             }
 
-            baseAuthority = baseAuthority
-                .Replace("-admin.sharepoint.", ".sharepoint.", StringComparison.OrdinalIgnoreCase)
-                .Replace("-my.sharepoint.", ".sharepoint.", StringComparison.OrdinalIgnoreCase);
-            var host = baseAuthority.Split('.')[0];
-            var suffix = baseAuthority[host.Length..];
+            var tenantLabel = baseAuthority.Split('.')[0];
+            var suffix = baseAuthority[tenantLabel.Length..];
+            var host = tenantLabel;
+            if (host.EndsWith("-admin", StringComparison.OrdinalIgnoreCase))
+            {
+                host = host[..^6];
+            }
+            else if (host.EndsWith("-my", StringComparison.OrdinalIgnoreCase))
+            {
+                host = host[..^3];
+            }
             return [$"https://{host}{suffix}", $"https://{host}-my{suffix}", $"https://{host}-admin{suffix}"];
         }
 

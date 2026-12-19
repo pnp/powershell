@@ -157,6 +157,27 @@ namespace PnP.PowerShell.Commands.Utilities
         }
 
         /// <summary>
+        /// Loads a certificate file that holds either a PKCS#12 (PFX) or a plain X.509 certificate (.cer / .crt / .pem),
+        /// as the X509Certificate2 file constructor did before it was made obsolete.
+        /// </summary>
+        internal static X509Certificate2 LoadCertificateFromFile(string certificatePath, SecureString certificatePassword, X509KeyStorageFlags x509KeyStorageFlags)
+        {
+            var contentType = X509ContentType.Pkcs12;
+            try
+            {
+                contentType = X509Certificate2.GetCertContentType(certificatePath);
+            }
+            catch (CryptographicException)
+            {
+                // Unrecognised content: let the PKCS#12 loader raise the error the caller reports.
+            }
+
+            return contentType == X509ContentType.Cert
+                ? X509CertificateLoader.LoadCertificateFromFile(certificatePath)
+                : X509CertificateLoader.LoadPkcs12FromFile(certificatePath, CredentialManager.SecureStringToString(certificatePassword), x509KeyStorageFlags);
+        }
+
+        /// <summary>
         /// Opens the X509Certificate2 at the provided path using the provided certificate password
         /// </summary>
         /// <param name="cmdlet">Cmdlet executing this function</param>
