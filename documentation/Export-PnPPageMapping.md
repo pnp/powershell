@@ -17,7 +17,7 @@ Get's the built-in mapping files or a custom mapping file for your publishing po
 ```powershell
 Export-PnPPageMapping [[-PublishingPage] <ClassicPagePipeBind>] [-BuiltInWebPartMapping]
  [-BuiltInPageLayoutMapping] [-CustomPageLayoutMapping] [-AnalyzeOOBPageLayouts] [-Folder <String>]
- [-Overwrite] [-Logging] [-Connection <PnPConnection>]
+ [-Overwrite] [-Logging] [-Experimental] [-Connection <PnPConnection>]
 ```
 
 ## EXAMPLES
@@ -83,6 +83,18 @@ Accept pipeline input: False
 
 ### -CustomPageLayoutMapping
 Analyzes the pagelayouts in the current publishing portal and exports them as a pagelayout mapping file
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+
+Required: False
+Position: Named
+Accept pipeline input: False
+```
+
+### -Experimental
+Runs this cmdlet on the experimental PnP.Core.Modernization engine instead of PnP Framework. See [The experimental PnP.Core.Modernization engine](https://pnp.github.io/powershell/articles/experimental-modernization.html).
 
 ```yaml
 Type: SwitchParameter
