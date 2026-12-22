@@ -62,6 +62,8 @@
       href: apply-configuration.md
     - name: The experimental PnP.Core.Provisioning engine
       href: experimental-provisioning.md
+    - name: The experimental PnP.Core.Modernization engine
+      href: experimental-modernization.md
     - name: Upgrading from the Legacy version
       href: upgrading.md
     - name: Dealing with the ACS deprecation

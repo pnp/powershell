@@ -68,6 +68,9 @@
 		<PackageReference Include="PnP.Core.Provisioning" Version="1.19.*-*" Condition="'$(PnPCoreSdkPath)' == '' and '$(IsRelease)' != '1'" />
 		<PackageReference Include="PnP.Core.Provisioning" Version="1.19.*-*" Condition="'$(IsRelease)' == '1'" />
 
+		<PackageReference Include="PnP.Core.Modernization" Version="1.19.*-*" Condition="'$(PnPCoreSdkPath)' == '' and '$(IsRelease)' != '1'" />
+		<PackageReference Include="PnP.Core.Modernization" Version="1.19.*-*" Condition="'$(IsRelease)' == '1'" />
+
 		<PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.85.2" />
 		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.11" />
 
@@ -99,6 +102,11 @@
 		</Reference>
 		<Reference Include="PnP.Core.Provisioning" Condition="'$(TargetFramework)' == 'net10.0'">
 			<HintPath>$(PnPCoreSdkPath)PnP.Core.Provisioning\bin\Debug\net10.0\PnP.Core.Provisioning.dll</HintPath>
+			<Private>true</Private>
+			<SpecificVersion>false</SpecificVersion>
+		</Reference>
+		<Reference Include="PnP.Core.Modernization" Condition="'$(TargetFramework)' == 'net10.0'">
+			<HintPath>$(PnPCoreSdkPath)PnP.Core.Modernization\bin\Debug\net10.0\PnP.Core.Modernization.dll</HintPath>
 			<Private>true</Private>
 			<SpecificVersion>false</SpecificVersion>
 		</Reference>
