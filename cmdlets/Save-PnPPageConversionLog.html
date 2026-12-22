@@ -90,7 +90,7 @@
 <h2 id="synopsis">SYNOPSIS</h2>
 <p>Persists the current client side page conversion log data to the loggers linked to the last used page transformation run. Needs to be used in conjunction with the -LogSkipFlush flag on the ConvertTo-PnPPage cmdlet.</p>
 <h2 id="syntax">SYNTAX</h2>
-<pre><code class="lang-powershell">Save-PnPPageConversionLog  [-Connection &lt;PnPConnection&gt;]
+<pre><code class="lang-powershell">Save-PnPPageConversionLog [-Experimental] [-Connection &lt;PnPConnection&gt;]
 </code></pre>
 <h2 id="examples">EXAMPLES</h2>
 <h3 id="example-1">EXAMPLE 1</h3>
@@ -98,6 +98,15 @@
 </code></pre>
 <p>Persists the current client side page conversion log data to the loggers linked to the last used page transformation run. Needs to be used in conjunction with the -LogSkipFlush flag on the ConvertTo-PnPPage cmdlet.</p>
 <h2 id="parameters">PARAMETERS</h2>
+<h3 id="-experimental">-Experimental</h3>
+<p>Flushes the conversion logs from the experimental PnP.Core.Modernization engine instead of PnP Framework. Use this when <code>ConvertTo-PnPPage</code> was run with <code>-Experimental</code> and <code>-LogSkipFlush</code>. See <a href="https://pnp.github.io/powershell/articles/experimental-modernization.html">The experimental PnP.Core.Modernization engine</a>.</p>
+<pre><code class="lang-yaml">Type: SwitchParameter
+Parameter Sets: (All)
+
+Required: False
+Position: Named
+Accept pipeline input: False
+</code></pre>
 <h3 id="-connection">-Connection</h3>
 <p>Optional connection to be used by the cmdlet. Retrieve the value for this parameter by either specifying -ReturnConnection on Connect-PnPOnline or by executing Get-PnPConnection.</p>
 <pre><code class="lang-yaml">Type: PnPConnection

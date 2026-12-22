@@ -1,12 +1,13 @@
 ---
-Module Name: PnP.PowerShell
-schema: 2.0.0
-applicable: SharePoint Online
-online version: https://pnp.github.io/powershell/cmdlets/Export-PnPPageMapping.html
-external help file: PnP.PowerShell.dll-Help.xml
 title: Export-PnPPageMapping
+tags: Available in the current Nightly Release only.
+schema: 2.0.0
+external help file: PnP.PowerShell.dll-Help.xml
+online version: https://pnp.github.io/powershell/cmdlets/Export-PnPPageMapping.html
+Module Name: PnP.PowerShell
+applicable: SharePoint Online
 ---
-  
+   
 # Export-PnPPageMapping
 
 ## SYNOPSIS
@@ -17,7 +18,7 @@ Get's the built-in mapping files or a custom mapping file for your publishing po
 ```powershell
 Export-PnPPageMapping [[-PublishingPage] <ClassicPagePipeBind>] [-BuiltInWebPartMapping]
  [-BuiltInPageLayoutMapping] [-CustomPageLayoutMapping] [-AnalyzeOOBPageLayouts] [-Folder <String>]
- [-Overwrite] [-Logging] [-Connection <PnPConnection>]
+ [-Overwrite] [-Logging] [-Experimental] [-Connection <PnPConnection>]
 ```
 
 ## EXAMPLES
@@ -93,6 +94,18 @@ Position: Named
 Accept pipeline input: False
 ```
 
+### -Experimental
+Runs this cmdlet on the experimental PnP.Core.Modernization engine instead of PnP Framework. See [The experimental PnP.Core.Modernization engine](https://pnp.github.io/powershell/articles/experimental-modernization.html).
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+
+Required: False
+Position: Named
+Accept pipeline input: False
+```
+
 ### -Folder
 The folder to created the mapping file(s) in
 
@@ -156,5 +169,6 @@ Accept pipeline input: False
 ## RELATED LINKS
 
 [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp)
+
 
 

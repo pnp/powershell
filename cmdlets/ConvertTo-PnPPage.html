@@ -102,7 +102,7 @@
  [-TargetPageName &lt;String&gt;] [-TargetPageFolder &lt;String&gt;] [-TargetPageFolderOverridesDefaultFolder]
  [-RemoveEmptySectionsAndColumns] [-TargetConnection &lt;PnPConnection&gt;] [-SkipUserMapping]
  [-UserMappingFile &lt;String&gt;] [-TermMappingFile &lt;String&gt;] [-SkipTermStoreMapping]
- [-LDAPConnectionString &lt;String&gt;] [-SkipHiddenWebParts] [-Connection &lt;PnPConnection&gt;]
+ [-LDAPConnectionString &lt;String&gt;] [-SkipHiddenWebParts] [-Experimental] [-Connection &lt;PnPConnection&gt;]
 </code></pre>
 <h2 id="description">DESCRIPTION</h2>
 <p>Wiki, web part, and publishing pages can be converted within the currently connected Web or to a target in another site collection. Use <code>-PublishingPage</code> for a publishing page and <code>-TargetWebUrl</code> or <code>-TargetConnection</code> to select a target.</p>
@@ -170,6 +170,10 @@
 <pre><code class="lang-powershell">ConvertTo-PnPPage -Identity &quot;Enterprise-Wiki.aspx&quot; -PublishingPage -EnableEnterpriseWikiCapabilities -PublishingTargetPageName &quot;Enterprise-Wiki-modern.aspx&quot;
 </code></pre>
 <p>Converts an Enterprise Wiki page in the current Web, retaining the source. Omit <code>-TargetWebUrl</code> and <code>-TargetConnection</code> for in-place conversion.</p>
+<h3 id="example-16">EXAMPLE 16</h3>
+<pre><code class="lang-powershell">ConvertTo-PnPPage -Identity &quot;somepage.aspx&quot; -Overwrite -Experimental
+</code></pre>
+<p>Converts a classic wiki or web part page named 'somepage' to a modern page using the experimental <code>PnP.Core.Modernization</code> engine instead of PnP Framework.</p>
 <h2 id="parameters">PARAMETERS</h2>
 <h3 id="-addpageacceptbanner">-AddPageAcceptBanner</h3>
 <p>Adds the page accept banner web part. The actual web part is specified in webpartmapping.xml file</p>
@@ -258,6 +262,15 @@ Accept pipeline input: False
 <pre><code class="lang-yaml">Type: SwitchParameter
 Parameter Sets: (All)
 Default value: False
+
+Required: False
+Position: Named
+Accept pipeline input: False
+</code></pre>
+<h3 id="-experimental">-Experimental</h3>
+<p>Runs this cmdlet on the experimental PnP.Core.Modernization engine instead of PnP Framework. Only SharePoint Online sources and destinations are supported, and <code>-DelveBlogPage</code> is not supported. See <a href="https://pnp.github.io/powershell/articles/experimental-modernization.html">The experimental PnP.Core.Modernization engine</a>.</p>
+<pre><code class="lang-yaml">Type: SwitchParameter
+Parameter Sets: (All)
 
 Required: False
 Position: Named

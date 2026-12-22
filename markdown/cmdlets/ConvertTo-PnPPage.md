@@ -1,12 +1,13 @@
 ---
-Module Name: PnP.PowerShell
-schema: 2.0.0
-applicable: SharePoint Online
-online version: https://pnp.github.io/powershell/cmdlets/ConvertTo-PnPPage.html
-external help file: PnP.PowerShell.dll-Help.xml
 title: ConvertTo-PnPPage
+tags: Available in the current Nightly Release only.
+schema: 2.0.0
+external help file: PnP.PowerShell.dll-Help.xml
+online version: https://pnp.github.io/powershell/cmdlets/ConvertTo-PnPPage.html
+Module Name: PnP.PowerShell
+applicable: SharePoint Online
 ---
-  
+   
 # ConvertTo-PnPPage
 
 ## SYNOPSIS
@@ -27,7 +28,7 @@ ConvertTo-PnPPage [-Identity] <ClassicPagePipeBind> [-Library <String>] [-Folder
  [-TargetPageName <String>] [-TargetPageFolder <String>] [-TargetPageFolderOverridesDefaultFolder]
  [-RemoveEmptySectionsAndColumns] [-TargetConnection <PnPConnection>] [-SkipUserMapping]
  [-UserMappingFile <String>] [-TermMappingFile <String>] [-SkipTermStoreMapping]
- [-LDAPConnectionString <String>] [-SkipHiddenWebParts] [-Connection <PnPConnection>]
+ [-LDAPConnectionString <String>] [-SkipHiddenWebParts] [-Experimental] [-Connection <PnPConnection>]
 ```
 
 ## DESCRIPTION
@@ -146,6 +147,13 @@ ConvertTo-PnPPage -Identity "Enterprise-Wiki.aspx" -PublishingPage -EnableEnterp
 ```
 
 Converts an Enterprise Wiki page in the current Web, retaining the source. Omit `-TargetWebUrl` and `-TargetConnection` for in-place conversion.
+
+### EXAMPLE 16
+```powershell
+ConvertTo-PnPPage -Identity "somepage.aspx" -Overwrite -Experimental
+```
+
+Converts a classic wiki or web part page named 'somepage' to a modern page using the experimental `PnP.Core.Modernization` engine instead of PnP Framework.
 
 ## PARAMETERS
 
@@ -266,6 +274,18 @@ In-place conversion requires Site Pages already enabled; eligible cross-site con
 Type: SwitchParameter
 Parameter Sets: (All)
 Default value: False
+
+Required: False
+Position: Named
+Accept pipeline input: False
+```
+
+### -Experimental
+Runs this cmdlet on the experimental PnP.Core.Modernization engine instead of PnP Framework. Only SharePoint Online sources and destinations are supported, and `-DelveBlogPage` is not supported. See [The experimental PnP.Core.Modernization engine](https://pnp.github.io/powershell/articles/experimental-modernization.html).
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
 
 Required: False
 Position: Named
@@ -709,3 +729,4 @@ Accept pipeline input: False
 [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp)
 
 [Migrate classic pages to modern with the least permission possible](https://pnp.github.io/pnpassessment/classic/migrate-minimal-permissions.html)
+

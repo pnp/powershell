@@ -224,6 +224,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "articles/experimental-modernization.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/experimental-modernization.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "articles/experimental-provisioning.md",
       "output": {
         ".html": {
