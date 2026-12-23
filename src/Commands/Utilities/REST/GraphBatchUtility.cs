@@ -101,6 +101,7 @@ namespace PnP.PowerShell.Commands.Utilities.REST
             if (result.Responses != null && result.Responses.Any())
             {
                 var options = new JsonSerializerOptions() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+                options.Converters.Add(new JsonStringEnumConverter());
                 foreach (var response in result.Responses)
                 {
                     var itemId = requests.First(r => r.Key == response.Id).Value;
