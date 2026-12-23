@@ -12,7 +12,7 @@ using PnP.Framework.Modernization.Cache;
 namespace PnP.PowerShell.Commands.Pages
 {
     [Cmdlet(VerbsData.Export, "PnPPageMapping")]    
-    public class ExportPageMapping : PnPWebCmdlet
+    public partial class ExportPageMapping : PnPWebCmdlet
     {
         private Assembly sitesCoreAssembly;
 
@@ -40,9 +40,17 @@ namespace PnP.PowerShell.Commands.Pages
         [Parameter(Mandatory = false)]
         public SwitchParameter Logging = false;
 
+        [Parameter(Mandatory = false)]
+        public SwitchParameter Experimental;
+
 
         protected override void ExecuteCmdlet()
         {
+            if (Experimental)
+            {
+                ExecuteCmdletExperimental();
+                return;
+            }
             //Fix loading of modernization framework
             FixLocalAssemblyResolving();
 

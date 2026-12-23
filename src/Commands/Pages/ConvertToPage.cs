@@ -14,7 +14,7 @@ using PnP.Framework.Modernization.Cache;
 namespace PnP.PowerShell.Commands.Pages
 {
     [Cmdlet(VerbsData.ConvertTo, "PnPPage")]
-    public class ConvertToClientSidePage : PnPWebCmdlet
+    public partial class ConvertToClientSidePage : PnPWebCmdlet
     {
         private static string rootFolder = "<root>";
         private Assembly sitesCoreAssembly;
@@ -155,6 +155,9 @@ namespace PnP.PowerShell.Commands.Pages
         [Parameter(Mandatory = false)]
         public string LDAPConnectionString = "";
 
+        [Parameter(Mandatory = false)]
+        public SwitchParameter Experimental;
+
         protected override void ExecuteCmdlet()
         {
             if (EnableEnterpriseWikiCapabilities && !PublishingPage)
@@ -164,6 +167,12 @@ namespace PnP.PowerShell.Commands.Pages
                     "EnterpriseWikiCapabilitiesRequirePublishingPage",
                     ErrorCategory.InvalidArgument,
                     EnableEnterpriseWikiCapabilities));
+            }
+
+            if (Experimental)
+            {
+                ExecuteCmdletExperimental();
+                return;
             }
 
             //Fix loading of modernization framework
