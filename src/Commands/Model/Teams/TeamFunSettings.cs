@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using PnP.PowerShell.Commands.Utilities.JSON;
+using System.Text.Json.Serialization;
 
 namespace PnP.PowerShell.Commands.Model.Teams
 {
@@ -14,7 +15,7 @@ namespace PnP.PowerShell.Commands.Model.Teams
         /// <summary>
         /// Defines the Content Rating for Giphys
         /// </summary>
-        [JsonConverter(typeof(JsonStringEnumConverter))]
+        [JsonConverter(typeof(TolerantEnumConverter<TeamGiphyContentRating>))]
         public TeamGiphyContentRating GiphyContentRating { get; set; }
 
         /// <summary>

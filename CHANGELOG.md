@@ -11,17 +11,30 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Added
 
 - Added `Add/Get/Remove-TeamsChannelApp` cmdlets to handle operations with shared channels.
+- Added `-Select` and `-UseBeta` to `Get-PnPEntraIDGroupMember` to retrieve additional properties of the members, which are returned in `AdditionalProperties`, and added `OfficeLocation` to its output. [#5511](https://github.com/pnp/powershell/pull/5511)
 
 ### Changed
 - Changed `Submit-PnPSearchQuery -All` to sort by lowercase `docid` without brackets.
 - Changed `Connect-PnPOnline` to allow authentication-only connections without `-Url` for non-SharePoint cmdlets. Omitting `-Url` no longer creates a SharePoint `ClientContext` or `PnPContext`.
 - Changed `Add-PnPApp` to report scope-dependent SharePoint permissions, documenting the app-only tenant App Catalog write requirement for `SharePointTenantSettings.ReadWrite.All`, and to propagate authorization failures when scripting is already enabled instead of silently returning. See [Microsoft's tenant App Catalog permission requirements](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/tenant-app-catalog-app-only-permissions).
 
+### Fixed
+- Fixed `Get-PnPEntraIDGroupMember`, `Get-PnPEntraIDGroupOwner`, `Get-PnPMicrosoft365GroupMember` and `Get-PnPMicrosoft365GroupOwner` intermittently returning an empty `UserType`, `UsageLocation` and `ProxyAddresses`. [#5511](https://github.com/pnp/powershell/pull/5511)
+- Fixed `Get-PnPListItem -UniqueId` failing with a list view threshold error for the UniqueId of an item in a list with more than 5,000 items. [#5530](https://github.com/pnp/powershell/pull/5530)
+- Fixed `New-PnPTeamsTeam` sporadically failing after the team had been created, before its owners and members were added, when Microsoft Graph returned an empty or unknown value for the team specialization or visibility. [#5531](https://github.com/pnp/powershell/pull/5531)
+- Fixed `Set-PnPMicrosoft365Group` and `Set-PnPEntraIDGroup` not recognizing an existing owner or member when the casing of the user principal name passed to `-Owners` or `-Members` differs from the one in Entra ID.
+- Fixed `Get-PnPMicrosoft365Group -IncludeOwners` and `Get-PnPMicrosoft365ExpiringGroup -IncludeOwners` returning an empty `UserType`, `UsageLocation` and `ProxyAddresses` for the owners when retrieving multiple groups.
+- Fixed `Get-PnPTeamsTeam` returning nothing for an existing team when Microsoft Graph returns an empty or unknown value for its visibility or Giphy content rating.
+- Fixed `Get-PnPMicrosoft365ExpiringGroup` failing with an invalid filter clause error on systems with regional settings that do not use a colon as the time separator.
+
 ### Removed
 - Removed the deprecated `Get-PnPPowerShellTelemetryEnabled`, `Enable-PnPPowerShellTelemetry` and `Disable-PnPPowerShellTelemetry` cmdlets. Telemetry was already removed in 3.5.0, where these cmdlets no longer had an effect. See the [migration guide](MIGRATE-3.0-to-4.0.md).
 
 ### Contributors
+ - Lucas Jesus [lteixeij]
  - Reshmee Auckloo [reshmee011]
+ - [turquoise-turtle]
+ - Vasco Azevedo [vascoazevedo08]
 
 ## [3.5.0]
 

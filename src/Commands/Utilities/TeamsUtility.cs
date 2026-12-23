@@ -296,7 +296,9 @@ namespace PnP.PowerShell.Commands.Utilities
             try
             {
                 RetryWithBackoff(
-                    () => requestHelper.Put($"v1.0/groups/{group.Id}/team", team),
+                    // The response is not used, and Microsoft Graph can return null for properties such as the specialization and
+                    // visibility right after creation. This overload does not fail on a response it cannot parse.
+                    () => requestHelper.Put<Team>($"v1.0/groups/{group.Id}/team", CreateJsonContent(team)),
                     // Microsoft Graph reports a group it cannot find yet as an HTTP 404 here, which the transient failures
                     // cover. A conflict is not one of them, so it surfaces right away and is handled as a success below.
                     IsTransientFailure,

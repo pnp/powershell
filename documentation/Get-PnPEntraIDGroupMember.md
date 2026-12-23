@@ -62,7 +62,7 @@ Retrieves all the direct members of a specific Entra ID group including the requ
 Get-PnPEntraIDGroupMember -Identity $group -UseBeta
 ```
 
-Retrieves all the direct members of a specific Entra ID group using the Microsoft Graph beta endpoint, which returns all available properties of each member. Properties that are not part of the default output are available through the AdditionalProperties property.
+Retrieves all the direct members of a specific Entra ID group using the Microsoft Graph beta endpoint, which returns more properties of each member by default. Properties that are not part of the default output are available through the AdditionalProperties property.
 
 ## PARAMETERS
 
@@ -95,7 +95,7 @@ Accept wildcard characters: False
 ```
 
 ### -Select
-Specifies additional properties to retrieve from Microsoft Graph for each member, i.e. department, city, accountEnabled. The properties that are part of the output by default, such as UserType, UsageLocation and ProxyAddresses, are always retrieved. Properties that are not part of the default output are available through the AdditionalProperties property of each member, i.e. $member.AdditionalProperties.department.
+Specifies additional properties to retrieve from Microsoft Graph for each member, i.e. department, city, accountEnabled. The properties that are part of the output by default, such as UserType, UsageLocation and ProxyAddresses, are always retrieved. Properties that are not part of the default output are available through the AdditionalProperties property of each member, i.e. $member.AdditionalProperties.department. Property names that Microsoft Graph does not recognize are ignored without an error.
 
 ```yaml
 Type: String[]
@@ -123,7 +123,7 @@ Accept wildcard characters: False
 ```
 
 ### -UseBeta
-Uses the Microsoft Graph beta endpoint instead of the v1.0 endpoint.
+Uses the Microsoft Graph beta endpoint instead of the v1.0 endpoint. This returns more properties by default, but some, such as extension properties, still have to be requested through -Select.
 
 ```yaml
 Type: SwitchParameter
