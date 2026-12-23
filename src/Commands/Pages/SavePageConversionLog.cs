@@ -8,13 +8,21 @@ namespace PnP.PowerShell.Commands.Pages
 {
     [Cmdlet(VerbsData.Save, "PnPPageConversionLog")]
 
-    public class SavePageConversionLog : PnPWebCmdlet
+    public partial class SavePageConversionLog : PnPWebCmdlet
     {
         private Assembly sitesCoreAssembly;
         //private Assembly newtonsoftAssembly;
 
+        [Parameter(Mandatory = false)]
+        public SwitchParameter Experimental;
+
         protected override void ExecuteCmdlet()
         {
+            if (Experimental)
+            {
+                ExecuteCmdletExperimental();
+                return;
+            }
             //Fix loading of modernization framework
             FixLocalAssemblyResolving();
 

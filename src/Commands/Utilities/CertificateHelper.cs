@@ -157,6 +157,27 @@ namespace PnP.PowerShell.Commands.Utilities
         }
 
         /// <summary>
+        /// Loads a certificate file that holds either a PKCS#12 (PFX) or a plain X.509 certificate (.cer / .crt / .pem),
+        /// as the X509Certificate2 file constructor did before it was made obsolete.
+        /// </summary>
+        internal static X509Certificate2 LoadCertificateFromFile(string certificatePath, SecureString certificatePassword, X509KeyStorageFlags x509KeyStorageFlags)
+        {
+            var contentType = X509ContentType.Pkcs12;
+            try
+            {
+                contentType = X509Certificate2.GetCertContentType(certificatePath);
+            }
+            catch (CryptographicException)
+            {
+                // Unrecognised content: let the PKCS#12 loader raise the error the caller reports.
+            }
+
+            return contentType == X509ContentType.Cert
+                ? X509CertificateLoader.LoadCertificateFromFile(certificatePath)
+                : X509CertificateLoader.LoadPkcs12FromFile(certificatePath, CredentialManager.SecureStringToString(certificatePassword), x509KeyStorageFlags);
+        }
+
+        /// <summary>
         /// Opens the X509Certificate2 at the provided path using the provided certificate password
         /// </summary>
         /// <param name="cmdlet">Cmdlet executing this function</param>
@@ -188,9 +209,9 @@ namespace PnP.PowerShell.Commands.Utilities
                 Log.Debug("CertificateHelper", $"Opening certificate in file '{certificatePath}' {(certificatePassword == null ? "without" : "using")} a certificate password");
                 try
                 {
-                    var certificate = new X509Certificate2(
+                    var certificate = X509CertificateLoader.LoadPkcs12(
                         certificateBytes,
-                        certificatePassword,
+                        CredentialManager.SecureStringToString(certificatePassword),
                         x509KeyStorageFlags
                         );
                     return certificate;
@@ -328,13 +349,7 @@ namespace PnP.PowerShell.Commands.Utilities
                     certificate.FriendlyName = friendlyName;
                 }
                 string passString = password != null ? CredentialManager.SecureStringToString(password) : null;
-
-                if (PSUtility.PSVersion == "7.5")
-                {
-                    return X509CertificateLoader.LoadPkcs12(certificate.Export(X509ContentType.Pfx, password), passString, X509KeyStorageFlags.Exportable | X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.PersistKeySet);
-                }
-
-                return new X509Certificate2(certificate.Export(X509ContentType.Pfx, password), password, X509KeyStorageFlags.Exportable | X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.PersistKeySet);
+                return X509CertificateLoader.LoadPkcs12(certificate.Export(X509ContentType.Pfx, password), passString, X509KeyStorageFlags.Exportable | X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.PersistKeySet);
             }
 #pragma warning restore CA1416 // Validate platform compatibility
         }
