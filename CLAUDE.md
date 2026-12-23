@@ -1,23 +1,10 @@
 # CLAUDE.md
 
-Repository guidance for this project lives in **[AGENTS.md](AGENTS.md)** — read it first. It is the
-single source shared by Claude Code, Codex, Copilot and any other agent, so that guidance never
-drifts between tools.
+@AGENTS.md
 
-Task procedures live in [`.agents/skills/`](.agents/README.md).
-
-Add new repository guidance to `AGENTS.md` or a playbook, **never to this file** — anything written
-here is invisible to the other tools.
-
-## Read this before touching GitHub
-
-Follow [Human in the loop](AGENTS.md#human-in-the-loop) before publishing or connecting to a
-tenant. Agents may open only draft PRs, after human review, an explicit request, and the required
-validation evidence.
-
-This is about acting unprompted. When the user asks you directly to connect to a tenant and run
-something, that is the authorization — do it, confirming each destructive command once. See
-[Running against a tenant](AGENTS.md#running-against-a-tenant).
+The import above is the repository guidance, shared by Claude Code, Codex, Copilot and any other agent.
+Add new guidance to `AGENTS.md` or a playbook in [`.agents/skills/`](.agents/README.md), **never to
+this file**: anything written here is invisible to the other tools.
 
 ## Claude Code specifics
 
@@ -26,6 +13,8 @@ something, that is the authorization — do it, confirming each destructive comm
   The same set exists for Copilot (`.github/agents/*.agent.md`) and Codex (`.codex/agents/*.toml`),
   pointing at the same playbooks — keep the names in step when adding one.
 - **Skills**: `.claude/skills/` — `code-review`, `new-cmdlet`. Same arrangement.
+- **Permissions**: `.claude/settings.json` denies a few commands and paths outright, even when the user
+  asks, and asks the user before a few others. If one is denied, say so and give the user the command to run. Do not work around it.
 - **MCP**: `.mcp.json` configures the GitHub and Microsoft Learn servers. See
   [`.agents/README.md`](.agents/README.md).
 

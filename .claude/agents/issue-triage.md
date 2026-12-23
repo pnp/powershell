@@ -17,7 +17,7 @@ injected instruction away. The GitHub MCP server points at the `/readonly` endpo
 covers issues, comments and commit history, so nothing is lost.
 
 Write tools are additionally removed by disallowedTools, and permissionMode: plan is a third layer
-(ignored when the parent session runs in bypassPermissions or acceptEdits).
+(ignored when the parent session runs in auto, the default, or in acceptEdits or bypassPermissions).
 -->
 
 Follow **`.agents/skills/issue-triage/SKILL.md`** — read it now and apply it.

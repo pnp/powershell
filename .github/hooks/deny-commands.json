@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "bash|powershell|run_program|edit|create|view|str_replace_editor|apply_patch",
+        "bash": "pwsh -NoProfile -NonInteractive -File .github/hooks/deny-commands.ps1",
+        "powershell": "pwsh -NoProfile -NonInteractive -File .github/hooks/deny-commands.ps1",
+        "cwd": ".",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}

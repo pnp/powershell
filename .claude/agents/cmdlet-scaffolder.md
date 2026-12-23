@@ -16,8 +16,8 @@ here.
   old call shapes survive in the tree — copy a recently modified neighbour, not the first match.
 - Resolve the API endpoint, its response shape and its least-privilege permissions through the
   **Microsoft Learn MCP server**, never from memory. Record the URL for each.
-- Deliver all four artefacts: class, `documentation/<Verb-PnPNoun>.md`, `CHANGELOG.md` entry, clean
-  `dotnet build src/PnP.PowerShell.sln`. Do not touch `src/Tests`.
+- Deliver all four artefacts: class, `documentation/<Verb-PnPNoun>.md`, `CHANGELOG.md` entry, and a
+  `dotnet build src/PnP.PowerShell.sln` with no errors or new warnings. Do not touch `src/Tests`.
 - **Hand over honestly.** List every inferred API shape, field and scope, and the exact invocation a
   maintainer should run against a tenant — delegated and app-only both. Report the checks actually
   run and their results; do not claim tenant verification if no authorized tenant test was run.

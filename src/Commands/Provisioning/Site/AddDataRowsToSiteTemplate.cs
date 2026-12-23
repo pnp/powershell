@@ -178,7 +178,7 @@ namespace PnP.PowerShell.Commands.Provisioning.Site
                             foreach (var fieldName in Fields)
                             {
                                 // Discard all fields unsupported
-                                Microsoft.SharePoint.Client.Field dataField = fieldCollection.FirstOrDefault(f => f.InternalName == fieldName && !_unsupportedFieldTypes.Contains(f.FieldTypeKind));
+                                Microsoft.SharePoint.Client.Field dataField = fieldCollection.AsEnumerable().FirstOrDefault(f => f.InternalName == fieldName && !_unsupportedFieldTypes.Contains(f.FieldTypeKind));
                                 if (dataField != null)
                                 {
                                     fieldsToExport.Add(dataField);

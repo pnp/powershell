@@ -8,8 +8,8 @@ permissionMode: plan
 
 <!--
 Bash is required for `git log` and `git tag`, which decide what merged since the last release. Plan
-mode keeps that shell read-only; it is ignored when the parent session runs in bypassPermissions or
-acceptEdits.
+mode keeps that shell read-only; it is ignored when the parent session runs in auto (the default),
+acceptEdits or bypassPermissions. The deny rules in .claude/settings.json apply in every mode.
 -->
 
 Follow **`.agents/skills/release-prep/SKILL.md`** — read it now and apply it.
