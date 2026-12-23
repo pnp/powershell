@@ -6,6 +6,34 @@
 
 $ErrorActionPreference = 'Stop'
 
+# Returns the commands in a script without the text they only mention, so that `rg "gh pr merge"` is not
+# mistaken for a merge. A quoted single word stays, because `git reset "--hard"` is still a reset.
+function Get-CommandText([string]$Script, [bool]$IsPowerShell) {
+    $escape = if ($IsPowerShell) { '`' } else { '\\' }
+    $nested = [System.Collections.Generic.List[string]]::new()
+
+    $result = $Script -replace "$escape\r?\n", ' '
+    $result = $result -replace '(?s)@([''"])\r?\n.*?\r?\n\1@', ' _ '
+    if (-not $IsPowerShell) {
+        $result = $result -replace '(?ms)<<-?\s*([''"]?)(\w+)\1([^\r\n]*)\r?\n.*?^\s*\2\s*?$', ' $3'
+    }
+
+    $quoted = "(?<shell>\s-(?:c|lc|Command)\s+)?(?:'(?<text>[^']*)'|""(?<text>(?:[^""$escape]|$escape.)*)"")"
+    $result = [regex]::Replace($result, $quoted, {
+            param($match)
+            $content = $match.Groups['text'].Value
+            if ($content -match '^[^\s;&|(){}]+$') { return $match.Groups['shell'].Value + $content }
+            # These run even though they are quoted: `bash -c "..."` and "$(...)".
+            if ($match.Groups['shell'].Success) { $nested.Add($content) }
+            elseif ($match.Value.EndsWith('"')) {
+                foreach ($inner in [regex]::Matches($content, '\$\(([^)]*)\)')) { $nested.Add($inner.Groups[1].Value) }
+            }
+            return $match.Groups['shell'].Value + '_'
+        }, [System.Text.RegularExpressions.RegexOptions]::Singleline)
+
+    return (@($result) + $nested) -join "`n"
+}
+
 $call = [Console]::In.ReadToEnd() | ConvertFrom-Json
 $tool = [string]$call.toolName
 $toolArgs = $call.toolArgs
@@ -24,9 +52,13 @@ $reason = $null
 $decision = 'deny'
 
 if ($tool -in 'bash', 'powershell', 'run_program') {
+    $text = Get-CommandText $text ($tool -eq 'powershell')
+
+    # Where a command can start: a new line, a separator or a subshell, then optional variables and wrappers.
+    $start = '(?m)(?:^|[;&|({`])\s*(?:(?:\w+=\S*|then|do|else|(?:sudo|env|command|time|nohup|xargs)(?:\s+-\S+)*)\s+)*(?:[^\s;&|]*[\\/])?'
     # Options that may sit between the program and its subcommand, such as `git -C <dir>` or `gh -R <repo>`.
-    $git = '\bgit(?:\.exe)?(?:\s+(?:-[Cc]\s+\S+|-\S+))*\s+'
-    $gh = '\bgh(?:\.exe)?(?:\s+(?:-R|--repo)\s+\S+)?\s+'
+    $git = $start + 'git(?:\.exe)?(?:\s+(?:-[Cc]\s+\S+|-\S+))*\s+'
+    $gh = $start + 'gh(?:\.exe)?(?:\s+(?:-R|--repo)\s+\S+)?\s+'
     $rest = '[^;&|\r\n]*'
 
     $rules = @(
