@@ -94,7 +94,7 @@
 </ul>
 <p>Gets members of a particular Entra ID group. This can be a security, distribution or Microsoft 365 group.</p>
 <h2 id="syntax">SYNTAX</h2>
-<pre><code class="lang-powershell">Get-PnPEntraIDGroupMember -Identity &lt;EntraIDGroupPipeBind&gt; [-Connection &lt;PnPConnection&gt;] [-Transitive]
+<pre><code class="lang-powershell">Get-PnPEntraIDGroupMember -Identity &lt;EntraIDGroupPipeBind&gt; [-Transitive] [-Select &lt;String[]&gt;] [-UseBeta] [-Connection &lt;PnPConnection&gt;]
 </code></pre>
 <h2 id="description">DESCRIPTION</h2>
 <p>Allows to list members from given Entra ID group. This can be a security, distribution or Microsoft 365 group.</p>
@@ -111,7 +111,26 @@
 <pre><code class="lang-powershell">Get-PnPEntraIDGroupMember -Identity $group -Transitive
 </code></pre>
 <p>Retrieves all the direct and transitive members (members of groups inside groups) of a specific Entra ID group based on the group's object instance.</p>
+<h3 id="example-4">EXAMPLE 4</h3>
+<pre><code class="lang-powershell">Get-PnPEntraIDGroupMember -Identity $group -Select department,city
+</code></pre>
+<p>Retrieves all the direct members of a specific Entra ID group including the requested properties. Properties that are not part of the default output are available through the AdditionalProperties property.</p>
+<h3 id="example-5">EXAMPLE 5</h3>
+<pre><code class="lang-powershell">Get-PnPEntraIDGroupMember -Identity $group -UseBeta
+</code></pre>
+<p>Retrieves all the direct members of a specific Entra ID group using the Microsoft Graph beta endpoint, which returns all available properties of each member. Properties that are not part of the default output are available through the AdditionalProperties property.</p>
 <h2 id="parameters">PARAMETERS</h2>
+<h3 id="-connection">-Connection</h3>
+<p>Optional connection to be used by the cmdlet. Retrieve the value for this parameter by either specifying -ReturnConnection on Connect-PnPOnline or by executing Get-PnPConnection.</p>
+<pre><code class="lang-yaml">Type: PnPConnection
+Parameter Sets: (All)
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+</code></pre>
 <h3 id="-identity">-Identity</h3>
 <p>The Identity of the Entra ID group.</p>
 <pre><code class="lang-yaml">Type: EntraIDGroupPipeBind
@@ -123,9 +142,9 @@ Default value: None
 Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 </code></pre>
-<h3 id="-connection">-Connection</h3>
-<p>Optional connection to be used by the cmdlet. Retrieve the value for this parameter by either specifying -ReturnConnection on Connect-PnPOnline or by executing Get-PnPConnection.</p>
-<pre><code class="lang-yaml">Type: PnPConnection
+<h3 id="-select">-Select</h3>
+<p>Specifies additional properties to retrieve from Microsoft Graph for each member, i.e. department, city, accountEnabled. The properties that are part of the output by default, such as UserType, UsageLocation and ProxyAddresses, are always retrieved. Properties that are not part of the default output are available through the AdditionalProperties property of each member, i.e. $member.AdditionalProperties.department.</p>
+<pre><code class="lang-yaml">Type: String[]
 Parameter Sets: (All)
 
 Required: False
@@ -142,6 +161,17 @@ Parameter Sets: (All)
 Required: False
 Position: Named
 Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+</code></pre>
+<h3 id="-usebeta">-UseBeta</h3>
+<p>Uses the Microsoft Graph beta endpoint instead of the v1.0 endpoint.</p>
+<pre><code class="lang-yaml">Type: SwitchParameter
+Parameter Sets: (All)
+
+Required: False
+Position: Named
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 </code></pre>
