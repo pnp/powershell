@@ -13,8 +13,8 @@ changes belong in the playbook.
 
 Supporting references:
 
-- [`.agents/skills/dotnet-standards/SKILL.md`](../../../.agents/skills/dotnet-standards/SKILL.md) — C# 12 /
-  .NET 8 and PowerShell cmdlet design rules
+- [`.agents/skills/dotnet-standards/SKILL.md`](../../../.agents/skills/dotnet-standards/SKILL.md) — C# 14 /
+  .NET 10 and PowerShell cmdlet design rules
 - [`.agents/skills/cmdlet-scaffolder/SKILL.md`](../../../.agents/skills/cmdlet-scaffolder/SKILL.md) — the
   step-by-step procedure for creating a new cmdlet
 - [`.agents/skills/permissions-auditor/SKILL.md`](../../../.agents/skills/permissions-auditor/SKILL.md) —
@@ -22,8 +22,8 @@ Supporting references:
   SharePoint scope
 - [`AGENTS.md`](../../../AGENTS.md) — repository context
 
-**Do not commit or push unless the user asks in that turn, and never open a PR** — leave the work in the tree and hand it over. See
-[Human in the loop](../../../AGENTS.md#human-in-the-loop).
+Follow [Human in the loop](../../../AGENTS.md#human-in-the-loop) for human review, draft PRs, and
+the required integration-test evidence.
 
-Remember the constraint: you cannot run these cmdlets. Anything calling an API you have not invoked
-is a draft — list what you inferred rather than verified.
+Without authorization to use a test tenant, you cannot run tenant-dependent cmdlets. Anything
+calling an API you have not verified is a draft — list what you inferred rather than verified.

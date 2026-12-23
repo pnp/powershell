@@ -47,7 +47,7 @@ else {
 # 	$buildVersion = $versionObject.Patch + 1
 # }
 
-$configuration = "net8.0"
+$configuration = "net10.0"
 
 $version = "$($versionObject.Major).$($versionObject.Minor).$buildVersion"
 
@@ -80,6 +80,8 @@ if ($LocalPnPCore) {
 	$pnpCoreAssembly = [System.IO.Path]::GetFullPath($pnpCoreAssembly)
 	$pnpCoreProvisioningAssembly = Join-Path $PSScriptRoot -ChildPath "..\..\pnpcore\src\sdk\PnP.Core.Provisioning\bin\Debug\$configuration\PnP.Core.Provisioning.dll"
 	$pnpCoreProvisioningAssembly = [System.IO.Path]::GetFullPath($pnpCoreProvisioningAssembly)
+	$pnpCoreModernizationAssembly = Join-Path $PSScriptRoot -ChildPath "..\..\pnpcore\src\sdk\PnP.Core.Modernization\bin\Debug\$configuration\PnP.Core.Modernization.dll"
+	$pnpCoreModernizationAssembly = [System.IO.Path]::GetFullPath($pnpCoreModernizationAssembly)
 	if (Test-Path $pnpCoreAssembly -PathType Leaf) {
 		$pnpCoreAssemblyItem = Get-ChildItem -Path $pnpCoreAssembly
 		Write-Host "  Using local PnP.Core SDK build located at $($pnpCoreAssemblyItem.FullName) compiled at $($pnpCoreAssemblyItem.LastWritetime)" -ForegroundColor Yellow
@@ -164,6 +166,11 @@ if ($LASTEXITCODE -eq 0) {
 				Write-Host "  Copying local PnP.Core.Provisioning assembly" -ForegroundColor Yellow
 				Copy-Item -Path $pnpCoreProvisioningAssembly -Destination "$destinationFolder\Common" -Force
 			}
+
+			if (Test-Path $pnpCoreModernizationAssembly -PathType Leaf) {
+				Write-Host "  Copying local PnP.Core.Modernization assembly" -ForegroundColor Yellow
+				Copy-Item -Path $pnpCoreModernizationAssembly -Destination "$destinationFolder\Common" -Force
+			}
 		}
 	}
 	Catch {
@@ -194,7 +201,7 @@ if ($LASTEXITCODE -eq 0) {
 	Author = 'Microsoft 365 Patterns and Practices'
 	CompanyName = 'Microsoft 365 Patterns and Practices'
 	CompatiblePSEditions = @('Core')
-	PowerShellVersion = '7.4.0'
+	PowerShellVersion = '7.6.0'
 	ProcessorArchitecture = 'None'
 	FunctionsToExport = '*'  
 	CmdletsToExport = @($cmdletsString)

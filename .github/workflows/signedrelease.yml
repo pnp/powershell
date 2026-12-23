@@ -20,7 +20,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 8.x
+          dotnet-version: 10.x
 
       - name: Determine version
         id: version
@@ -48,30 +48,32 @@ jobs:
           New-Item -Path $corePath -ItemType Directory -Force | Out-Null
           New-Item -Path $commonPath -ItemType Directory -Force | Out-Null
 
-          # Copy format file
+          # Copy format file and the resolver script that bootstraps the isolated assembly load context
           Copy-Item -Path "./resources/*.ps1xml" -Destination $moduleDir
+          Copy-Item -Path "./resources/RegisterPnPAssemblyResolver.ps1" -Destination $moduleDir
 
-          # Copy ALC (Common) assemblies
-          $assemblyExceptions = @("System.Memory.dll")
+          # The module assembly and the CSOM client libraries go to Core (default load context).
+          # Every other assembly is a private dependency and goes to Common (isolated load context).
           $commonFiles = [System.Collections.Generic.Hashset[string]]::new()
-          Get-ChildItem -Path "./src/ALC/bin/Release/net8.0" | Where-Object { $_.Extension -in '.dll', '.pdb' } | ForEach-Object {
-            if (!$assemblyExceptions.Contains($_.Name)) { [void]$commonFiles.Add($_.Name) }
-            Copy-Item -LiteralPath $_.FullName -Destination $commonPath
+          $moduleAssemblies = @('PnP.PowerShell.dll', 'PnP.PowerShell.pdb')
+          Get-ChildItem -Path "./src/Commands/bin/Release/net10.0" | Where-Object { $_.Extension -in '.dll', '.pdb' } | ForEach-Object {
+            if ($moduleAssemblies -contains $_.Name -or $_.Name -like 'Microsoft.SharePoint.Client*' -or $_.Name -like 'Microsoft.Online.SharePoint.Client*') {
+              Copy-Item -LiteralPath $_.FullName -Destination $corePath
+            }
+            elseif (-not $commonFiles.Contains($_.Name)) {
+              [void]$commonFiles.Add($_.Name)
+              Copy-Item -LiteralPath $_.FullName -Destination $commonPath
+            }
           }
 
-          # Copy Commands (Core) assemblies
-          Get-ChildItem -Path "./src/Commands/bin/Release/net8.0" | Where-Object { $_.Extension -in '.dll', '.pdb' -and -not $commonFiles.Contains($_.Name) } | ForEach-Object {
-            Copy-Item -LiteralPath $_.FullName -Destination $corePath
-          }
-
-          # Copy runtime folders if they exist
-          $sourceRuntimeBase = "./src/Commands/bin/Release/net8.0/runtimes"
+          # Copy runtime folders if they exist; native dependencies live alongside their managed assemblies in Common
+          $sourceRuntimeBase = "./src/Commands/bin/Release/net10.0/runtimes"
           if (Test-Path $sourceRuntimeBase) {
             $runtimeDirs = @("win-x64/native", "win-arm64/native", "win-x86/native", "linux-x64/native")
             foreach ($rd in $runtimeDirs) {
               $src = Join-Path $sourceRuntimeBase $rd
               if (Test-Path $src) {
-                $dest = Join-Path $corePath "runtimes/$rd"
+                $dest = Join-Path $commonPath "runtimes/$rd"
                 New-Item -Path $dest -ItemType Directory -Force | Out-Null
                 Get-ChildItem -Path $src -Recurse | Where-Object { $_.Extension -in '.dll', '.pdb', '.so' -and -not $commonFiles.Contains($_.Name) } | ForEach-Object {
                   Copy-Item -LiteralPath $_.FullName -Destination $dest
@@ -83,13 +85,25 @@ jobs:
           # Generate module manifest
           $scriptBlock = {
             param($modulePath)
+            . (Join-Path $modulePath "RegisterPnPAssemblyResolver.ps1")
             Import-Module -Name "$modulePath/Core/PnP.PowerShell.dll" -DisableNameChecking
             $cmdlets = Get-Command -Module PnP.PowerShell | ForEach-Object { "`"$_`"" }
             $cmdlets -Join ","
           }
-          $cmdletsString = Start-ThreadJob -ScriptBlock $scriptBlock -ArgumentList (Resolve-Path $moduleDir).Path | Receive-Job -Wait
+          # Load the module in a separate process so the DLL is released before signing
+          $cmdletJob = Start-Job -ScriptBlock $scriptBlock -ArgumentList (Resolve-Path -LiteralPath $moduleDir).Path
+          try {
+            $cmdletsString = Receive-Job -Job $cmdletJob -Wait -ErrorAction Stop
+            if ($cmdletJob.State -ne "Completed") {
+              throw "Failed to retrieve cmdlet names. Job state: $($cmdletJob.State)"
+            }
+          }
+          finally {
+            Remove-Job -Job $cmdletJob -Force -ErrorAction SilentlyContinue
+          }
 
           $manifest = "@{
+            ScriptsToProcess = 'RegisterPnPAssemblyResolver.ps1'
             NestedModules =  'Core/PnP.PowerShell.dll'
             ModuleVersion = '$version'
             Description = 'Microsoft 365 Patterns and Practices PowerShell Cmdlets'
@@ -97,7 +111,7 @@ jobs:
             Author = 'Microsoft 365 Patterns and Practices'
             CompanyName = 'Microsoft 365 Patterns and Practices'
             CompatiblePSEditions = @('Core')
-            PowerShellVersion = '7.4.0'
+            PowerShellVersion = '7.6.0'
             ProcessorArchitecture = 'None'
             FunctionsToExport = '*'
             CmdletsToExport = @($cmdletsString)
@@ -143,9 +157,11 @@ jobs:
         run: |
           $dlls = @(
             "./module/PnP.PowerShell/Core/PnP.PowerShell.dll",
-            "./module/PnP.PowerShell/Core/PnP.Core.dll",
-            "./module/PnP.PowerShell/Core/PnP.Framework.dll",
-            "./module/PnP.PowerShell/Common/PnP.PowerShell.ALC.dll"
+            "./module/PnP.PowerShell/Common/PnP.Core.dll",
+            "./module/PnP.PowerShell/Common/PnP.Core.Admin.dll",
+            "./module/PnP.PowerShell/Common/PnP.Core.Auth.dll",
+            "./module/PnP.PowerShell/Common/PnP.Framework.dll",
+            "./module/PnP.PowerShell/Common/PnP.Core.Provisioning.dll"
           )
 
           foreach ($dll in $dlls) {
