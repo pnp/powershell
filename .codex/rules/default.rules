@@ -1,0 +1,38 @@
+# Commands Codex may not run here (forbidden) or must ask about first (prompt), matching .claude/settings.json and .github/hooks/.
+# See "Commands denied or confirmed in every session" in .agents/README.md. Keep the three in step.
+# A rule matches only the start of a command, so this catches mistakes. It is not a security boundary.
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "prompt",
+    justification = "Discards local work.",
+    match = ["git reset --hard HEAD~1"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "--force-with-lease", "-f"]],
+    decision = "prompt",
+    justification = "AGENTS.md: force-push only with the user's approval, never to dev, main or master.",
+    match = ["git push --force origin dev", "git push -f"],
+)
+
+prefix_rule(
+    pattern = ["git", "clean"],
+    decision = "prompt",
+    justification = "Deletes untracked files.",
+    match = ["git clean -fd"],
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", ["merge", "review"]],
+    decision = "forbidden",
+    justification = "AGENTS.md: only a human merges, approves or reviews a PR.",
+    match = ["gh pr merge 1", "gh pr review 1 --approve"],
+)
+
+prefix_rule(
+    pattern = ["gh", "issue", "create"],
+    decision = "forbidden",
+    justification = "AGENTS.md: never create an issue. Draft the text for the user.",
+    match = ["gh issue create --title x"],
+)

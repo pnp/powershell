@@ -99,7 +99,7 @@ WriteObject(list);
 **Graph**
 
 ```csharp
-var result = GraphRequestHelper.GetResultCollection<SomeType>(this, "v1.0/groups?$select=id,displayName");
+var result = GraphRequestHelper.GetResultCollection<SomeType>("v1.0/groups?$select=id,displayName");
 WriteObject(result, true);
 ```
 
@@ -126,7 +126,7 @@ A cmdlet is not finished until all of these exist in the same PR:
    `-Verbose` sections, then `## RELATED LINKS`. Copy the structure from a sibling page.
 4. **`CHANGELOG.md`** — a line under `[Current nightly]` → `Added` / `Changed` / `Fixed` /
    `Removed`, naming the cmdlets in backticks and linking the PR or issue.
-5. **Build clean** — `dotnet build src/PnP.PowerShell.sln`, no new warnings.
+5. **Build** — `dotnet build src/PnP.PowerShell.sln`, no errors and no new warnings.
 
 Removing a cmdlet means deleting its documentation page too.
 

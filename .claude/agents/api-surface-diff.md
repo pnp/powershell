@@ -9,8 +9,9 @@ model: sonnet
 
 <!--
 Bash is required: the whole comparison is `git diff origin/dev...HEAD`, which no search tool can do.
-Since the shell cannot be removed here, plan mode is the safeguard - it keeps that shell access
-read-only. Note it is ignored when the parent session runs in bypassPermissions or acceptEdits.
+Plan mode keeps that shell read-only, but only when the parent session honours it: it is ignored under
+auto (the default), acceptEdits and bypassPermissions. The deny rules in .claude/settings.json apply in
+every mode.
 -->
 
 

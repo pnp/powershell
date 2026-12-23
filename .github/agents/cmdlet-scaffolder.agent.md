@@ -22,8 +22,8 @@ here.
   call shapes survive in the tree — copy a recently modified neighbour, not the first match.
 - Resolve the endpoint, response shape and least-privilege permissions through the **Microsoft
   Learn** server, never from memory.
-- Deliver all four: class, `documentation/<Verb-PnPNoun>.md`, `CHANGELOG.md` entry, clean
-  `dotnet build src/PnP.PowerShell.sln`. Do not touch `src/Tests`.
+- Deliver all four: class, `documentation/<Verb-PnPNoun>.md`, `CHANGELOG.md` entry, and a
+  `dotnet build src/PnP.PowerShell.sln` with no errors or new warnings. Do not touch `src/Tests`.
 - **Hand over honestly**: list every inferred API shape, field and scope with its Learn URL, and the
   exact invocation a maintainer should run against a tenant, delegated and app-only. Report the
   checks actually run and their results; do not claim tenant verification if no authorized tenant

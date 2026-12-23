@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Canonical instructions for AI coding agents working on PnP PowerShell. Claude Code, Codex, Copilot
-and any other agent read this same file — `CLAUDE.md` and `.github/copilot-instructions.md` are
-pointers to it. Keep repository guidance here, not in a tool-specific file.
+and any other agent read this same file — `CLAUDE.md` imports it and
+`.github/copilot-instructions.md` points to it. Keep repository guidance here, not in a tool-specific file.
 
 Task procedures live in [`.agents/skills/`](.agents/README.md). Read the relevant one before
 starting; this file is context, the playbooks are how the work is done.
@@ -14,7 +14,7 @@ Online, Teams, Planner, Security & Compliance, Entra ID and more. Open-source co
 cross-platform (Windows, Linux, macOS), requires PowerShell 7.6+. Successor to the Windows-only
 PnP-PowerShell module.
 
-Stack: C# 12, .NET 10, built on PnP Framework, PnP Core SDK, CSOM (`Microsoft.SharePoint.Client`) and
+Stack: C# 14, .NET 10, built on PnP Framework, PnP Core SDK, CSOM (`Microsoft.SharePoint.Client`) and
 the Microsoft Graph SDK.
 
 ## Human in the loop
@@ -72,8 +72,9 @@ enforce a CI check.
 
 ### Everything else that reaches other people
 
-- **Never commit or push** unless the user asks in that same turn. Never merge, force-push, rewrite
-  history, or delete a branch. A request to open an eligible draft PR permits pushing its reviewed
+- **Never commit or push** unless the user asks in that same turn. Never merge or delete a
+  branch. Force-push or rewrite history only with the user's approval, and never on `dev`, `main` or
+  `master`. A request to open an eligible draft PR permits pushing its reviewed
   commits, but does not permit creating commits or publishing unrelated work.
 - **Never create an issue.**
 - **Never comment on, label, assign, close or reopen** an issue or PR, or request a review. The
@@ -137,23 +138,14 @@ Consequences:
 
 ## Layout
 
-```
-src/Commands/            Cmdlet implementations, one folder per feature area
-  Base/                  Base classes; PipeBinds/ for parameter binding types
-  Attributes/            Permission and behaviour attributes
-  Enums/                 Enums (one per file)
-  Model/                 Models (one type per file)
-resources/               RegisterPnPAssemblyResolver.ps1 bootstraps the assembly load context that
-                         isolates private dependencies; the context itself is
-                         src/Commands/Base/PnPAssemblyLoadContext.cs and PnPPowerShellModuleInitializer.cs
-src/Tests/               Off limits to agents — do not add or modify
-documentation/           One markdown reference page per cmdlet — this is the shipped product
-pages/articles/          Conceptual articles, registered in pages/articles/toc.yml
-pages/_site/             Generated output — never edited by hand
-build/                   Build and generator scripts
-CHANGELOG.md             Release notes, entries under [Current nightly]
-.agents/skills/          Agent playbooks, in agentskills.io SKILL.md format
-```
+What the folder names do not tell you:
+
+- `documentation/` is the shipped product: one reference page per cmdlet, also built into `Get-Help`.
+- `pages/_site/` is generated. Never edit it by hand.
+- `src/Tests/` is off limits to agents. Do not add or modify anything there.
+- The assembly load context that isolates private dependencies spans three files:
+  `resources/RegisterPnPAssemblyResolver.ps1`, `src/Commands/Base/PnPAssemblyLoadContext.cs` and
+  `src/Commands/Base/PnPPowerShellModuleInitializer.cs`.
 
 Much of the provisioning behaviour lives in **PnP Framework**, a separate repository. When a root
 cause sits there, say so rather than layering a workaround here.
@@ -162,24 +154,6 @@ cause sits there, say so rather than layering a workaround here.
 
 Full conventions: [`.agents/skills/new-cmdlet/SKILL.md`](.agents/skills/new-cmdlet/SKILL.md).
 Language and API rules: [`.agents/skills/dotnet-standards/SKILL.md`](.agents/skills/dotnet-standards/SKILL.md).
-
-```csharp
-[Cmdlet(VerbsCommon.Get, "PnPSomething")]
-[OutputType(typeof(SomeType))]
-[RequiredApiDelegatedPermissions("sharepoint/AllSites.Read")]
-[RequiredApiApplicationPermissions("sharepoint/Sites.Read.All")]
-public class GetSomething : PnPWebRetrievalsCmdlet<SomeType>
-{
-    [Parameter(Mandatory = false, ValueFromPipeline = true, Position = 0)]
-    [ValidateNotNull]
-    public SomePipeBind Identity { get; set; }
-
-    protected override void ExecuteCmdlet()
-    {
-        // ...
-    }
-}
-```
 
 - `Verb-PnPNoun`, approved verb, singular noun. Namespace mirrors the folder.
 - Override `ExecuteCmdlet()`, never `ProcessRecord()`.
@@ -202,19 +176,10 @@ public class GetSomething : PnPWebRetrievalsCmdlet<SomeType>
   `ThrowTerminatingError` for fatal errors; messages in `Resources.resx`.
 - Destructive or overwriting behaviour needs `ShouldProcess`/`ShouldContinue` and `-Force`.
 
-Note how errors reach the user. `PnPConnectedCmdlet.ProcessRecord` rethrows `PipelineStoppedException`
-untouched first, then catches everything else. So there are two different paths:
-
-- **`WriteError` / `ThrowTerminatingError`** — under `-ErrorAction Stop` these surface as a pipeline
-  stop, which is rethrown unchanged. The `ErrorRecord` you built, with its category and target
-  object, reaches the user intact. Prefer them.
-- **A raw `throw`** — reaches the generic catch. Under the default error action it is rethrown as
-  `PSInvalidOperationException` with the original as inner. Under `-ErrorAction Stop` or
-  `SilentlyContinue` it goes to `LogError`, which writes `new ErrorRecord(new Exception(message),
-  …, ErrorCategory.NotSpecified, null)` — exception type, inner exception, category and target
-  object are all lost, so everything the user needs must be in the message text. Under
-  `-ErrorAction Ignore` `LogError` is skipped entirely, so the error is **suppressed rather than
-  rebuilt** and `$Error` is not populated.
+Prefer `WriteError` or `ThrowTerminatingError` over a raw `throw`. `PnPConnectedCmdlet` rebuilds a raw
+`throw` under `-ErrorAction Stop` or `SilentlyContinue` and keeps only the message text, so the
+exception type, category and target object are lost. Under `-ErrorAction Ignore` nothing is recorded.
+Details: **Errors** in [`dotnet-standards`](.agents/skills/dotnet-standards/SKILL.md).
 
 ## Code style
 
@@ -228,8 +193,8 @@ untouched first, then catches everything else. So there are two different paths:
   `Environment.NewLine` with hardcoded `\r\n`.
 - New dependencies have ALC consequences — the module assembly and CSOM live in `Core`, every other
   dependency is private and goes to `Common`.
-- `EnforceCodeStyleInBuild` and `EnableNETAnalyzers` are on. Build warning-clean:
-  `dotnet build src/PnP.PowerShell.sln`
+- `EnforceCodeStyleInBuild` and `EnableNETAnalyzers` are on. Add no new warnings:
+  `dotnet build src/PnP.PowerShell.sln`. The `NU1902`/`NU1903` package advisories are already there.
 
 ## Every cmdlet change must include
 
@@ -247,14 +212,14 @@ it; do not invent a `documentation/<Verb-PnPNoun>.md` for work that ships no cmd
 2. **Changelog** — a line under `[Current nightly]` → `Added` / `Changed` / `Fixed` / `Removed`,
    naming the cmdlets in backticks and linking the PR or issue. Behaviour changes go under `Changed`
    even when they fix a bug. Non-cmdlet changes only need an entry when a user would notice them.
-3. **A clean build.** This one applies to any change touching `src/`.
+3. **A build with no errors and no new warnings.** This one applies to any change touching `src/`.
 
 Conceptual documentation belongs in `pages/articles/` and must be registered in `toc.yml`.
 `documentation/` is cmdlet reference only.
 
 ## Workflow
 
-- Branch from `dev`; PRs target `dev`. Never commit to `dev` or `master` directly.
+- Branch from `dev`; PRs target `dev`. Never commit to `dev`, `main` or `master` directly.
 - Starting from a GitHub issue: reference and link it in the PR description you draft.
 - Do not add or modify anything under `src/Tests`.
 - Do not commit commented-out code, hardcoded credentials, or unnecessary dependencies.
@@ -262,21 +227,23 @@ Conceptual documentation belongs in `pages/articles/` and must be registered in 
 
 ### Reading GitHub
 
-Prefer the **GitHub MCP server** when it is connected. Otherwise use the **`gh` CLI**, which is
-usually installed and authenticated on a maintainer's machine — it beats scraping HTML and gets you
-private and rate-limited content:
-
-```bash
-gh issue view 4329 --comments
-gh issue list --search "Get-PnPListItem in:title" --state all --limit 20
-gh pr view 5437 --json title,body,files
-gh api repos/pnp/powershell/commits?path=src/Commands/Admin/RequestPersonalSite.cs
-```
+Prefer the **GitHub MCP server** when it is connected, otherwise the **`gh` CLI**. Examples are in
+[`.agents/README.md`](.agents/README.md#fallback-the-gh-cli).
 
 Use read-only subcommands by default. An explicitly requested draft PR is the only permitted PR
 creation, subject to [Human in the loop](#human-in-the-loop). Check availability with
 `gh auth status`; if neither MCP nor `gh` is there, fall back to web search and say in your report
 that you did.
+
+## How much to check
+
+- Build once after your changes. Do not repeat a check that already passed unless something it covers
+  has changed.
+- Do what was asked. If you notice other work worth doing, list it at the end and leave it alone.
+- Check as much as you need to for a risky change or a bug that is hard to reproduce.
+
+This does not reduce the [integration-test evidence](#automated-integration-test-evidence) an agent PR
+needs, including rerunning tests when the PR head changes.
 
 ## Breaking changes
 
@@ -314,3 +281,4 @@ MCP servers (GitHub, Microsoft Learn), tool layout and how each tool invokes an 
 - [Contributing](https://pnp.github.io/powershell/articles/gettingstartedcontributing.html)
 - [Changelog](https://github.com/pnp/powershell/blob/dev/CHANGELOG.md)
 - [Migrating 2.x → 3.x](MIGRATE-2.0-to-3.0.md)
+- [Migrating 3.x → 4.x](MIGRATE-3.0-to-4.0.md)

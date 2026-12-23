@@ -16,7 +16,9 @@ Each tool has its own discovery location and its own format — none of them sha
 |---|---|
 | [`AGENTS.md`](../AGENTS.md) | Canonical repo context and the playbook index. Read first. |
 | `.agents/skills/<name>/SKILL.md` | One task, one procedure. **The real content.** |
-| `CLAUDE.md`, `.github/copilot-instructions.md` | Pointers to `AGENTS.md`. No content of their own. |
+| `CLAUDE.md` | Imports `AGENTS.md` with `@AGENTS.md`, plus Claude Code specifics. Claude Code does not load `AGENTS.md` by itself when a `CLAUDE.md` exists. |
+| `.github/copilot-instructions.md` | Pointer to `AGENTS.md`, plus Copilot specifics. |
+| `.claude/settings.json`, `.codex/rules/default.rules`, `.github/hooks/deny-commands.*` | Commands denied or confirmed in every session, for Claude Code, Codex and Copilot. Keep the three in step. |
 | `.claude/agents/*.md` | Claude Code subagents → playbook. Also read by VS Code Copilot. |
 | `.claude/skills/*/SKILL.md` | Claude Code skills → playbook. Slash-invocable. |
 | `.github/agents/*.agent.md` | Copilot custom agents → playbook. Markdown + YAML frontmatter. |
@@ -84,26 +86,45 @@ so a read-only agent should say so structurally rather than in prose:
 | Field | Effect |
 |---|---|
 | `disallowedTools` | Denylist, applied *before* `tools`. Accepts the same `mcp__<server>` patterns; `mcp__*` removes every MCP tool. |
-| `permissionMode` | `plan` blocks edits even via Bash. **Overridden** when the parent session is in `bypassPermissions` or `acceptEdits`, so treat it as a second line of defence, not the first. |
+| `permissionMode` | `plan` blocks edits even via Bash. **Ignored** when the parent session is in `auto` (the default), `acceptEdits` or `bypassPermissions`, so do not rely on it. |
 
 `issue-triage` uses all three: an allowlist without the edit tools, `disallowedTools: Write, Edit,
 NotebookEdit`, and `permissionMode: plan`.
 
 Be honest about what that buys. **`Bash` is itself write-capable** — a shell redirect or
 `gh pr create` bypasses every edit-tool restriction — and `permissionMode` is ignored under a parent
-in `bypassPermissions`/`acceptEdits`. So the rule is: **give an agent `Bash` only when it genuinely
-cannot do the job without a shell, and add `permissionMode: plan` when it does.**
+in `auto`, `acceptEdits` or `bypassPermissions`. So the rule is: **give an agent `Bash` only when it
+genuinely cannot do the job without a shell.** Add `permissionMode: plan` when it does, for the sessions
+that honour it, but what holds in every mode is the deny list below.
 
 | Agent | Shell | Why |
 |---|---|---|
 | `docs-sync` | no | Read, Grep and Glob cover the whole sweep |
 | `whatif-audit` | no | Reads cmdlet classes and the helpers they delegate to; search tools cover it |
-| `release-prep` | **yes** | Needs `git log` and `git tag` to list what merged since the last release — plan mode compensates |
+| `release-prep` | **yes** | Needs `git log` and `git tag` to list what merged since the last release |
 | `permissions-auditor` | no | Reads attributes and call sites; Learn lookups go through MCP |
-| `api-surface-diff` | **yes** | `git diff origin/dev...HEAD` has no tool equivalent — plan mode compensates |
+| `api-surface-diff` | **yes** | `git diff origin/dev...HEAD` has no tool equivalent |
 | `issue-triage` | **no** | Its input is untrusted issue text; the read-only GitHub MCP server covers issues, comments and commit history without exposing a shell |
 | `code-review` | **yes** | Needs `git diff` to see the change under review — Copilot and Codex only; in Claude Code it is a skill, which runs with the session's own tools |
 | `cmdlet-scaffolder` | **yes** | Writes files and runs `dotnet build`; not read-only by design |
+
+### Commands denied or confirmed in every session
+
+`.claude/settings.json` denies the actions `AGENTS.md` rules out completely, such as merging or approving
+a PR and creating an issue. It also blocks edits to `src/Tests` and reads of `.pfx` files. It asks the
+user before a force-push, `git reset --hard` or `git clean`, which are normal in a contributor's own fork
+or branch. Opening a draft PR and an ordinary push are not covered. `.codex/rules/default.rules` does the same for commands in Codex,
+and the `preToolUse` hook in `.github/hooks/` does the same for commands and paths in Copilot.
+
+- A deny rule applies even when the user asks. The user runs the command, or changes the rule.
+- The rules match command text, so they catch mistakes and are not a security boundary. Codex matches
+  only the start of a command: `git push origin dev --force` gets past it.
+- Claude Code needs each command twice, as `Bash(...)` and `PowerShell(...)`.
+- Codex cannot deny a path this way, so `src/Tests` and `.pfx` files rely on the instructions there.
+- The Copilot hook runs in Copilot CLI, once the folder is trusted, and in the cloud agent, which
+  treats "ask" as a denial. It needs `pwsh`:
+  if the script cannot start, Copilot denies every call it covers. GitHub does not document it for VS Code.
+- `.claude/settings.local.json` is personal and is not committed.
 
 ### The Copilot cloud agent does not read `.vscode/mcp.json`
 

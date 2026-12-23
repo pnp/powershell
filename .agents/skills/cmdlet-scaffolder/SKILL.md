@@ -99,7 +99,7 @@ new cmdlet".
 dotnet build src/PnP.PowerShell.sln
 ```
 
-Warning-clean. Do not touch `src/Tests`.
+No errors and no new warnings. Do not touch `src/Tests`.
 
 ## 8. Hand over
 

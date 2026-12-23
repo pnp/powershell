@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/src/Tests/**)",
+      "Read(*.pfx)",
+      "Bash(gh pr merge*)",
+      "PowerShell(gh pr merge*)",
+      "Bash(gh pr review*)",
+      "PowerShell(gh pr review*)",
+      "Bash(gh issue create*)",
+      "PowerShell(gh issue create*)"
+    ],
+    "ask": [
+      "Bash(git * --hard*)",
+      "PowerShell(git * --hard*)",
+      "Bash(git push *--force*)",
+      "PowerShell(git push *--force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push -f*)",
+      "Bash(git push * -f*)",
+      "PowerShell(git push * -f*)",
+      "Bash(git clean*)",
+      "PowerShell(git clean*)"
+    ]
+  }
+}

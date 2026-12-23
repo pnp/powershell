@@ -24,6 +24,9 @@ publishing.
 
 ## Copilot specifics
 
+**Denied actions** (`.github/hooks/`) — a hook blocks a few commands and paths outright, even when the user
+asks, and asks the user before a few others. If one is denied, say so and give the user the command to run. Do not work around it.
+
 **Custom agents** (`.github/agents/*.agent.md`) — pick from the agents dropdown, or let Copilot
 delegate to one. Available in VS Code, Visual Studio 18.4+, JetBrains, Eclipse, Xcode, the Copilot
 CLI (`/agents`) and the cloud agent on github.com:
@@ -35,6 +38,8 @@ CLI (`/agents`) and the cloud agent on github.com:
 | `api-surface-diff` | Public surface of this branch vs `dev` |
 | `issue-triage` | GitHub issue → owning cmdlet → hypothesis |
 | `cmdlet-scaffolder` | New cmdlet from a sibling (produces a draft) |
+| `release-prep` | Version files, changelog and contributors before a stable release |
+| `whatif-audit` | `-WhatIf`, `-Confirm` and `-Force` that do not do what they promise |
 | `code-review` | Review the current change |
 
 VS Code also reads `.claude/agents/` in the Claude sub-agent format, so the same set is available
