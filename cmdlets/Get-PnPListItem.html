@@ -253,6 +253,7 @@ Accept wildcard characters: False
 </code></pre>
 <h3 id="-uniqueid">-UniqueId</h3>
 <p>The UniqueId or GUID of the item to retrieve</p>
+<p>The list is asked for the item with that UniqueId first, which works on a list of any size. Only when no item has that UniqueId is it asked for an item with that value in its GUID column, which SharePoint refuses on a list holding more than 5,000 items.</p>
 <pre><code class="lang-yaml">Type: Guid
 Parameter Sets: By Unique Id
 

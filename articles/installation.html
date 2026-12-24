@@ -87,14 +87,33 @@
         <article data-uid="pnp.powershell.installation">
 <h1 id="installing-pnp-powershell">Installing PnP PowerShell</h1>
 
-<p>You need PowerShell 7.6.0 or later to use PnP PowerShell. It is available for Windows, Linux and Mac and can be <a href="https://learn.microsoft.com/powershell/scripting/install/installing-powershell">installed through here</a>.</p>
+<p>The PowerShell version you need depends on the version of PnP PowerShell:</p>
+<table>
+<thead>
+<tr>
+<th>PnP PowerShell</th>
+<th>PowerShell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stable build (3.x)</td>
+<td>7.4.0 or later</td>
+</tr>
+<tr>
+<td>Nightly build (since 3.99.1) and the upcoming 4.0</td>
+<td>7.6.0 or later</td>
+</tr>
+</tbody>
+</table>
+<p>PowerShell 7.4 is no longer supported by Microsoft since 10 November 2026, so we recommend PowerShell 7.6 for the stable build as well. PowerShell is available for Windows, Linux and Mac and can be <a href="https://learn.microsoft.com/powershell/scripting/install/installing-powershell">installed through here</a>.</p>
 <p>Starting with version 3.1.379-nightly, all releases, including the nightly releases, will be fully digitally signed and will therefore work on machines restricted with the AllSigned PowerShell execution policy set. Major thanks to the <a href="https://dotnetfoundation.org">.NET Foundation</a> for providing us with the signing certificate to be able to do so.</p>
 <h2 id="stable-build">Stable build</h2>
 <p>You can run the following commands to install the latest stable PowerShell cmdlets:</p>
 <pre><code class="lang-powershell">Install-Module PnP.PowerShell
 </code></pre>
 <h2 id="nightly-build">Nightly build</h2>
-<p>If you want to install the latest nightly build prerelease of PnP PowerShell, run:</p>
+<p>If you want to install the latest nightly build prerelease of PnP PowerShell, which requires PowerShell 7.6.0 or later, run:</p>
 <pre><code class="lang-powershell">Install-Module PnP.PowerShell -AllowPrerelease
 </code></pre>
 <h2 id="v4-preview-build">v4 Preview build</h2>
@@ -116,14 +135,29 @@
 <pre><code class="lang-powershell">docker run -it m365pnp/powershell
 </code></pre>
 <p>More information on it, <a href="docker.html">here</a></p>
+<h1 id="using-pnp-powershell-together-with-the-az-modules">Using PnP PowerShell together with the Az modules</h1>
+<p>If Az.Accounts 5.5.5 is imported before PnP PowerShell, <code>Connect-PnPOnline</code> fails with a <code>MissingMethodException</code> when you sign in with a certificate, interactively, with a device code or with credentials. See <a href="https://github.com/pnp/powershell/issues/5516">#5516</a>. Until this is fixed, use one of these workarounds in a new PowerShell session:</p>
+<ul>
+<li><p>Import PnP PowerShell first:</p>
+<pre><code class="lang-powershell">Import-Module PnP.PowerShell
+Import-Module Az.Accounts
+</code></pre>
+</li>
+<li><p>Or use Az.Accounts 5.5.4:</p>
+<pre><code class="lang-powershell">Install-Module Az.Accounts -RequiredVersion 5.5.4
+Import-Module Az.Accounts -RequiredVersion 5.5.4
+Import-Module PnP.PowerShell
+</code></pre>
+</li>
+</ul>
 <h1 id="updating-pnp-powershell">Updating PnP PowerShell</h1>
-<p>If you already have PnP PowerShell installed and just want to update to the latest version you can follow these steps. If you're not sure if your version is already up to date, it does no harm to run it anyway. If there's no new version available, it will not do anything. You need PowerShell 7.6.0 or later to use PnP PowerShell. It is available for Windows, Linux and Mac and can be <a href="https://learn.microsoft.com/powershell/scripting/install/installing-powershell">installed through here</a>.</p>
+<p>If you already have PnP PowerShell installed and just want to update to the latest version you can follow these steps. If you're not sure if your version is already up to date, it does no harm to run it anyway. If there's no new version available, it will not do anything. See <a href="#installing-pnp-powershell">Installing PnP PowerShell</a> for the PowerShell version you need.</p>
 <h2 id="stable-build-1">Stable build</h2>
 <p>You can run the following commands to update to the latest stable PowerShell cmdlets:</p>
 <pre><code class="lang-powershell">Update-Module PnP.PowerShell
 </code></pre>
 <h2 id="nightly-build-1">Nightly build</h2>
-<p>If you want to update to the latest nightly built prerelease of PnP PowerShell, run:</p>
+<p>If you want to update to the latest nightly built prerelease of PnP PowerShell, which requires PowerShell 7.6.0 or later, run:</p>
 <pre><code class="lang-powershell">Update-Module PnP.PowerShell -AllowPrerelease -Force
 </code></pre>
 <h1 id="uninstalling-pnp-powershell">Uninstalling PnP PowerShell</h1>

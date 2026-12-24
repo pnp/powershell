@@ -1,12 +1,13 @@
 ---
-Module Name: PnP.PowerShell
+external help file: PnP.PowerShell.dll-Help.xml
+online version: https://pnp.github.io/powershell/cmdlets/Set-PnPContainer.html
+tags: Available in the current Nightly Release only.
 schema: 2.0.0
 applicable: SharePoint Online
-online version: https://pnp.github.io/powershell/cmdlets/Set-PnPContainer.html
-external help file: PnP.PowerShell.dll-Help.xml
 title: Set-PnPContainer
+Module Name: PnP.PowerShell
 ---
-
+ 
 # Set-PnPContainer
 
 ## SYNOPSIS
@@ -701,3 +702,4 @@ Accept wildcard characters: False
 
 [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp)
 [Manage containers with PowerShell](https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-powershell)
+
