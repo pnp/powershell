@@ -1,13 +1,12 @@
 ---
+Module Name: PnP.PowerShell
+title: Add-PnPTodoTaskFileAttachment
+schema: 2.0.0
 applicable: SharePoint Online
 external help file: PnP.PowerShell.dll-Help.xml
 online version: https://pnp.github.io/powershell/cmdlets/Add-PnPTodoTaskFileAttachment.html
-tags: Available in the current Nightly Release only.
-schema: 2.0.0
-title: Add-PnPTodoTaskFileAttachment
-Module Name: PnP.PowerShell
 ---
- 
+
 # Add-PnPTodoTaskFileAttachment
 
 ## SYNOPSIS
@@ -139,4 +138,3 @@ Accept wildcard characters: False
 ## RELATED LINKS
 
 [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp)
-

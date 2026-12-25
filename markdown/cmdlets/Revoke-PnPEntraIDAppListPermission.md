@@ -1,13 +1,12 @@
 ---
-external help file: PnP.PowerShell.dll-Help.xml
-online version: https://pnp.github.io/powershell/cmdlets/Revoke-PnPEntraIDAppListPermission.html
-tags: Available in the current Nightly Release only.
+Module Name: PnP.PowerShell
 schema: 2.0.0
 applicable: SharePoint Online
+online version: https://pnp.github.io/powershell/cmdlets/Revoke-PnPEntraIDAppListPermission.html
+external help file: PnP.PowerShell.dll-Help.xml
 title: Revoke-PnPEntraIDAppListPermission
-Module Name: PnP.PowerShell
 ---
-   
+  
 # Revoke-PnPEntraIDAppListPermission
 
 ## SYNOPSIS
@@ -128,4 +127,3 @@ Accept wildcard characters: False
 ## RELATED LINKS
 
 [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp)
-
