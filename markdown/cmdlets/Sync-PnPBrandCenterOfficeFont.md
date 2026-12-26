@@ -1,11 +1,11 @@
 ---
-external help file: PnP.PowerShell.dll-Help.xml
-tags: Available in the current Nightly Release only.
-online version: https://pnp.github.io/powershell/cmdlets/Sync-PnPBrandCenterOfficeFont.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+online version: https://pnp.github.io/powershell/cmdlets/Sync-PnPBrandCenterOfficeFont.html
 schema: 2.0.0
-title: Sync-PnPBrandCenterOfficeFont
 Module Name: PnP.PowerShell
+title: Sync-PnPBrandCenterOfficeFont
+tags: Available in the current Nightly Release only.
 ---
    
 # Sync-PnPBrandCenterOfficeFont
