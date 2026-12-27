@@ -1,6 +1,6 @@
 {
-  "Updated": "20261226-085203",
+  "Updated": "20261227-090533",
   "PnPPowerShell": "0dfb044d48f05069fd46752db09a51198c1cd8e7",
-  "PnPFramework": null,
-  "PnPCore": null
+  "PnPFramework": "779963243954cfffab5031d287ccdaa6804ed49b",
+  "PnPCore": "e5d6edb4ae5041716972d30ad2301c9329ff1e38"
 }
