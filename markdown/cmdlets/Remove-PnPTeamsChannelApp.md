@@ -1,10 +1,10 @@
 ---
-applicable: SharePoint Online
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+external help file: PnP.PowerShell.dll-Help.xml
+applicable: SharePoint Online
+online version: https://pnp.github.io/powershell/cmdlets/Remove-PnPTeamsChannelApp.html
 title: Remove-PnPTeamsChannelApp
 Module Name: PnP.PowerShell
-online version: https://pnp.github.io/powershell/cmdlets/Remove-PnPTeamsChannelApp.html
 tags: Available in the current Nightly Release only.
 ---
   
