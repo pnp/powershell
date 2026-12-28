@@ -38,15 +38,6 @@ namespace PnP.PowerShell.Commands.EntraID
                 throw new ArgumentException("MailNickname cannot contain spaces.");
             }
 
-            var escapedMailNickname = MailNickname.Replace("'", "''");
-            EntraIDAgentPipeBind agent = new EntraIDAgentPipeBind(DisplayName);
-            AgentUser existingAgent = agent.GetAgent(GraphRequestHelper);
-
-            if (existingAgent != null)
-            {
-                throw new PSInvalidOperationException($"An agent user with a similar MailNickname already exists for '{MailNickname}'. Aborting creation.");
-            }
-
             var payload = new Dictionary<string, object>
             {
                 { "accountEnabled", AccountEnabled },
@@ -60,21 +51,14 @@ namespace PnP.PowerShell.Commands.EntraID
             var stringContent = new StringContent(data);
             stringContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
-            try
-            {
-                AgentUser createdAgent = GraphRequestHelper.Post<AgentUser>("/v1.0/users/microsoft.graph.agentUser", stringContent);
+            AgentUser createdAgent = GraphRequestHelper.Post<AgentUser>("/v1.0/users/microsoft.graph.agentUser", stringContent);
 
-                if (createdAgent == null || string.IsNullOrEmpty(createdAgent.Id))
-                {
-                    throw new PSInvalidOperationException("Agent creation failed: Microsoft Graph did not return a valid agent object.");
-                }
-
-                WriteObject(createdAgent);
-            }
-            catch (Exception ex)
+            if (createdAgent == null || string.IsNullOrEmpty(createdAgent.Id))
             {
-                throw new PSInvalidOperationException($"Agent creation failed for MailNickname '{MailNickname}'. {ex.Message}");
+                throw new PSInvalidOperationException("Agent creation failed: Microsoft Graph did not return a valid agent object.");
             }
+
+            WriteObject(createdAgent);
         }
     }
 }

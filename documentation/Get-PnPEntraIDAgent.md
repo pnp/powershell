@@ -57,7 +57,7 @@ The Identity of the Entra ID Agent.
 Type: EntraIDAgentPipeBind
 Parameter Sets: (All)
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)

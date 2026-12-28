@@ -12,7 +12,7 @@ namespace PnP.PowerShell.Commands.EntraID
     [RequiredApiDelegatedOrApplicationPermissions("graph/Directory.ReadWrite.All")]
     [RequiredApiDelegatedOrApplicationPermissions("graph/User.Read.All")]
     [RequiredApiDelegatedOrApplicationPermissions("graph/User.ReadWrite.All")]
-    [OutputType(typeof(List<AgentUser>))]
+    [OutputType(typeof(AgentUser))] 
     public class GetAgent : PnPGraphCmdlet
     {
         [Parameter(Mandatory = false, ValueFromPipeline = true)]

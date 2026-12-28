@@ -50,11 +50,14 @@ namespace PnP.PowerShell.Commands.Base.PipeBinds
 
             if (!string.IsNullOrEmpty(_name))
             {
-                var results = requestHelper.Get<RestResultCollection<AgentUser>>($"/v1.0/users/microsoft.graph.agentUser?$filter=displayName eq '{_name}'");
-                if (results != null && results.Items.Any())
+                var escapedName = Uri.EscapeDataString(_name.Replace("'", "''"));
+                var results = requestHelper.GetResultCollection<AgentUser>($"/v1.0/users/microsoft.graph.agentUser?$filter=displayName eq '{escapedName}'").ToList();
+                if (results.Count > 1)
                 {
-                    return results.Items.First();
+                    return results.First();
+                    throw new System.Management.Automation.PSArgumentException("Multiple agents found with the same display name. Specify an agent ID instead.");
                 }
+                return results.FirstOrDefault();
             }
 
             return null;
