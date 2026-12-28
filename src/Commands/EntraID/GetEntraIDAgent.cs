@@ -8,6 +8,7 @@ using System.Management.Automation;
 namespace PnP.PowerShell.Commands.EntraID
 {
     [Cmdlet(VerbsCommon.Get, "PnPEntraIDAgent")]
+    [RequiredApiDelegatedOrApplicationPermissions("graph/User.ReadBasic.All")]
     [RequiredApiDelegatedOrApplicationPermissions("graph/Directory.Read.All")]
     [RequiredApiDelegatedOrApplicationPermissions("graph/Directory.ReadWrite.All")]
     [RequiredApiDelegatedOrApplicationPermissions("graph/User.Read.All")]
