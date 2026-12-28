@@ -15,6 +15,12 @@ namespace PnP.PowerShell.Commands.Base.PipeBinds
             _id = id;
         }
 
+        public EntraIDAgentPipeBind(AgentUser agent)
+        {
+            ArgumentNullException.ThrowIfNull(agent);
+            _id = Guid.Parse(agent.Id);
+        }
+
         public EntraIDAgentPipeBind(string name)
         {
             if (Guid.TryParse(name, out Guid guid))
