@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
+external help file: PnP.PowerShell.dll-Help.xml
+title: Remove-PnPBrandCenterFont
 online version: https://pnp.github.io/powershell/cmdlets/Remove-PnPBrandCenterFont.html
+tags: Available in the current Nightly Release only.
 schema: 2.0.0
 applicable: SharePoint Online
-title: Remove-PnPBrandCenterFont
-external help file: PnP.PowerShell.dll-Help.xml
-tags: Available in the current Nightly Release only.
 ---
    
 # Remove-PnPBrandCenterFont
