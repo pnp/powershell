@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Reset-PnPMicrosoft365GroupExpiration
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Reset-PnPMicrosoft365GroupExpiration
 online version: https://pnp.github.io/powershell/cmdlets/Reset-PnPMicrosoft365GroupExpiration.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
   
 # Reset-PnPMicrosoft365GroupExpiration

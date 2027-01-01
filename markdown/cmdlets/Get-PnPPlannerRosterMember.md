@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Get-PnPPlannerRosterMember
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Get-PnPPlannerRosterMember
 online version: https://pnp.github.io/powershell/cmdlets/Get-PnPPlannerRosterMember.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Get-PnPPlannerRosterMember

@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: New-PnPTenantSequenceTeamNoGroupSite
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
 online version: https://pnp.github.io/powershell/cmdlets/New-PnPTenantSequenceTeamNoGroupSite.html
 applicable: SharePoint Online
+title: New-PnPTenantSequenceTeamNoGroupSite
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
   
 # New-PnPTenantSequenceTeamNoGroupSite

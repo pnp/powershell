@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Revoke-PnPTenantServicePrincipalPermission
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
 online version: https://pnp.github.io/powershell/cmdlets/Revoke-PnPTenantServicePrincipalPermission.html
 applicable: SharePoint Online
+title: Revoke-PnPTenantServicePrincipalPermission
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
   
 # Revoke-PnPTenantServicePrincipalPermission

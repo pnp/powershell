@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Request-PnPReIndexWeb
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
 online version: https://pnp.github.io/powershell/cmdlets/Request-PnPReIndexWeb.html
 applicable: SharePoint Online
+title: Request-PnPReIndexWeb
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
   
 # Request-PnPReIndexWeb

@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Update-PnPTeamsUser
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Update-PnPTeamsUser
 online version: https://pnp.github.io/powershell/cmdlets/Update-PnPTeamsUser.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Update-PnPTeamsUser

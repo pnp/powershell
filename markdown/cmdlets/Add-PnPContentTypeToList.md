@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Add-PnPContentTypeToList
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Add-PnPContentTypeToList
 online version: https://pnp.github.io/powershell/cmdlets/Add-PnPContentTypeToList.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Add-PnPContentTypeToList

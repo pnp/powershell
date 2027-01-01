@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Get-PnPContainer
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Get-PnPContainer
 online version: https://pnp.github.io/powershell/cmdlets/Get-PnPContainer.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Get-PnPContainer

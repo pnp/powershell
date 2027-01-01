@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: New-PnPSiteManageVersionPolicyJob
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: New-PnPSiteManageVersionPolicyJob
 online version: https://pnp.github.io/powershell/cmdlets/New-PnPSiteManageVersionPolicyJob.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
  
 # New-PnPSiteManageVersionPolicyJob

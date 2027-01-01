@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Set-PnPCopilotAdminLimitedMode
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Set-PnPCopilotAdminLimitedMode
 online version: https://pnp.github.io/powershell/cmdlets/Set-PnPCopilotAdminLimitedMode.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Set-PnPCopilotAdminLimitedMode

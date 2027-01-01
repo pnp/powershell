@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Set-PnPSearchResultType
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Set-PnPSearchResultType
 online version: https://pnp.github.io/powershell/cmdlets/Set-PnPSearchResultType.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
  
 # Set-PnPSearchResultType

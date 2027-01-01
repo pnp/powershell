@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Add-PnPTeamsTeam
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Add-PnPTeamsTeam
 online version: https://pnp.github.io/powershell/cmdlets/Add-PnPTeamsTeam.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Add-PnPTeamsTeam

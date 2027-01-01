@@ -1,13 +1,13 @@
 ---
 Module Name: PnP.PowerShell
-HelpUri: 'https://pnp.github.io/powershell/cmdlets/Get-PnPCopilotAgent.html'
+ms.date: 12/06/2024
+tags: Available in the current Nightly Release only.
 document type: cmdlet
+PlatyPS schema version: 2024-05-01
+Locale: en-US
+HelpUri: 'https://pnp.github.io/powershell/cmdlets/Get-PnPCopilotAgent.html'
 title: Get-PnPCopilotAgent
 external help file: PnP.PowerShell.dll-Help.xml
-PlatyPS schema version: 2024-05-01
-tags: Available in the current Nightly Release only.
-Locale: en-US
-ms.date: 12/06/2024
 ---
  
 # Get-PnPCopilotAgent

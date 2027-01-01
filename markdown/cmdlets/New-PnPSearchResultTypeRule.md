@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: New-PnPSearchResultTypeRule
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: New-PnPSearchResultTypeRule
 online version: https://pnp.github.io/powershell/cmdlets/New-PnPSearchResultTypeRule.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
  
 # New-PnPSearchResultTypeRule

@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Convert-PnPFolderToSiteTemplate
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Convert-PnPFolderToSiteTemplate
 online version: https://pnp.github.io/powershell/cmdlets/Convert-PnPFolderToSiteTemplate.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Convert-PnPFolderToSiteTemplate

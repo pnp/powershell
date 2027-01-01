@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Copy-PnPFolder
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Copy-PnPFolder
 online version: https://pnp.github.io/powershell/cmdlets/Copy-PnPFolder.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Copy-PnPFolder

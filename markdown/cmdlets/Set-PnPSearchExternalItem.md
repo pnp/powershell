@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Set-PnPSearchExternalItem
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Set-PnPSearchExternalItem
 online version: https://pnp.github.io/powershell/cmdlets/Set-PnPSearchExternalItem.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Set-PnPSearchExternalItem

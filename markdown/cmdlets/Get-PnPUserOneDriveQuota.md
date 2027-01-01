@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Get-PnPUserOneDriveQuota
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
 online version: https://pnp.github.io/powershell/cmdlets/Get-PnPUserOneDriveQuota.html
 applicable: SharePoint Online
+title: Get-PnPUserOneDriveQuota
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
   
 # Get-PnPUserOneDriveQuota

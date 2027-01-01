@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Add-PnPMicrosoft365GroupMember
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Add-PnPMicrosoft365GroupMember
 online version: https://pnp.github.io/powershell/cmdlets/Add-PnPMicrosoft365GroupMember.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Add-PnPMicrosoft365GroupMember

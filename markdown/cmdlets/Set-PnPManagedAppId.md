@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Set-PnPManagedAppId
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
+title: Set-PnPManagedAppId
 online version: https://pnp.github.io/powershell/cmdlets/Set-PnPManagedAppId.html
 applicable: SharePoint Online
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
    
 # Set-PnPManagedAppId

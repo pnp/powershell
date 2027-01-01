@@ -1,11 +1,11 @@
 ---
 Module Name: PnP.PowerShell
-tags: Available in the current Nightly Release only.
-title: Get-PnPTeamsChannelMessageReply
-external help file: PnP.PowerShell.dll-Help.xml
 schema: 2.0.0
 online version: https://pnp.github.io/powershell/cmdlets/Get-PnPTeamsChannelMessageReply.html
 applicable: SharePoint Online
+title: Get-PnPTeamsChannelMessageReply
+external help file: PnP.PowerShell.dll-Help.xml
+tags: Available in the current Nightly Release only.
 ---
   
 # Get-PnPTeamsChannelMessageReply
