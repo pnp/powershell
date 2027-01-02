@@ -1,13 +1,12 @@
 ---
 Module Name: PnP.PowerShell
 schema: 2.0.0
-title: Get-PnPFolderStorageMetric
-online version: https://pnp.github.io/powershell/cmdlets/Get-PnPFolderStorageMetric.html
 applicable: SharePoint Online
+online version: https://pnp.github.io/powershell/cmdlets/Get-PnPFolderStorageMetric.html
 external help file: PnP.PowerShell.dll-Help.xml
-tags: Available in the current Nightly Release only.
+title: Get-PnPFolderStorageMetric
 ---
-   
+  
 # Get-PnPFolderStorageMetric
 
 ## SYNOPSIS
@@ -110,4 +109,3 @@ Accept wildcard characters: False
 ## RELATED LINKS
 
 [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp)
-
